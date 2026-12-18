@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Análise técnica — OsukTune beta 1.02</title>
+<meta name="description" content="Análise estática e dinâmica do executável OsukTune beta 1.02: hash, formato .NET, capacidades, páginas associadas e limites da investigação.">
+<meta property="og:title" content="Análise técnica — OsukTune beta 1.02">
+<meta property="og:description" content="O que o EXE faz, o que as páginas dizem e o que não foi possível verificar.">
+<meta property="og:type" content="article">
+<style>
+  :root{--ink:#16151c;--muted:#5c5868;--line:#e3e0ea;--bg:#fbfafc;--panel:#f3f1f7;--accent:#5b3ea8;--code:#2b2540}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:780px;margin:0 auto;padding:48px 22px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;background:#eee9fa;padding:5px 10px;border-radius:999px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:18px 0 10px;letter-spacing:-.02em}
+  h2{font-size:24px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line)}
+  h3{font-size:18px;margin:26px 0 8px;color:var(--accent)}
+  p,li{color:var(--ink)}
+  .lead{font-size:20px;color:var(--muted);max-width:650px}
+  .meta{font-size:14px;color:var(--muted)}
+  a{color:var(--accent)}
+  nav{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:26px 0}
+  nav strong{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+  nav a{display:inline-block;margin:3px 14px 3px 0;font-size:14px}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  code{background:#efeaf7;color:var(--code);padding:2px 5px;border-radius:4px;font-size:.9em}
+  pre{background:#211d2e;color:#eae5f5;padding:16px 18px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.5}
+  pre code{background:none;color:inherit;padding:0}
+  .callout{border-left:4px solid var(--accent);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;margin:22px 0}
+  .callout p{margin:0;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  ul{padding-left:22px}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}
+  @media(max-width:600px){.wrap{padding:28px 16px 60px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="tag">Análise técnica</span>
+  <h1>OsukTune beta 1.02</h1>
+  <p class="lead">Exame do executável distribuído como “otimizador de Windows”, com foco no que o código e as páginas associadas realmente mostram.</p>
+  <p class="meta">Publicado em 18 de dezembro de 2026 · Amostra: <code>OsukTune-beta-1.02.exe</code> · 2.176.512 bytes</p>
+  <!-- Substitua o href abaixo pela URL do seu vídeo. -->
+  <p class="meta"><a href="URL_DO_VIDEO">Assistir à análise em vídeo →</a></p>
+</header>
+
+<nav>
+  <strong>Seções</strong>
+  <a href="#material">Material</a>
+  <a href="#metodo">Método</a>
+  <a href="#integridade">Integridade</a>
+  <a href="#formato">Formato</a>
+  <a href="#capacidades">Capacidades</a>
+  <a href="#paginas">Páginas</a>
+  <a href="#runtime">Execução</a>
+  <a href="#limites">Limites</a>
+  <a href="#conclusao">Conclusão</a>
+</nav>
+
+<h2 id="material">1. Material</h2>
+<p>O arquivo analisado foi obtido da página oficial de download:</p>
+<pre><code>https://osuk-tune.vercel.app/downloads/OsukTune-beta-1.02.exe</code></pre>
+<p>Páginas relacionadas examinadas: <code>osuk-tune.vercel.app</code> e <code>osuk-tune.ochrenook.chatgpt.site</code>.</p>
+
+<h2 id="metodo">2. Método</h2>
+<p>Análise estática com <code>file</code>, <code>exiftool</code>, <code>osslsigncode</code>, <code>pefile</code>, <code>dnfile</code> e <code>strings</code>. Execução isolada com Wine 10.0, prefix dedicado, .NET Framework 4.8 e log de erros ativo. Capturas das páginas e requisições HTTP diretas.</p>
+
+<h2 id="integridade">3. Integridade da amostra</h2>
+<p>O arquivo recebido e o arquivo servido pelo site têm o mesmo SHA-256:</p>
+<pre><code>d0c90544ea148a3b9fd68b33e81304acadea2c644a298b68b5b0db4096339285</code></pre>
+<div class="callout"><p>A amostra examinada corresponde ao binário distribuído na página oficial.</p></div>
+
+<h2 id="formato">4. Formato e identificação</h2>
+<ul>
+  <li>PE32, Windows GUI, Intel i386</li>
+  <li>Assembly .NET Framework / WinForms, IL-only</li>
+  <li><code>osslsigncode verify</code>: <code>No signature found</code></li>
+  <li>Três identificadores: arquivo <code>OsukTune-beta-1.02.exe</code>, <code>OriginalFilename</code> <code>BetaInfo.exe</code>, módulo .NET <code>OsukTune-1.21.exe</code></li>
+  <li><code>FileVersion 1.2.0.1</code>, <code>ProductVersion beta 1.02</code>, <code>LegalCopyright</code> vazio</li>
+</ul>
+<p>A ausência de assinatura impede verificar o publicador por certificado. Isoladamente, não é evidência de código malicioso.</p>
+
+<h3>Dependências</h3>
+<p>Única importação nativa: <code>mscoree.dll</code> (<code>_CorExeMain</code>). AssemblyRefs incluem <code>System.Windows.Forms</code>, <code>System.Drawing</code>, <code>System.Management</code> (WMI), <code>System.ServiceProcess</code>, <code>System.Net</code> e <code>OsukDisplay31</code>.</p>
+
+<h2 id="capacidades">5. Capacidades observadas no código</h2>
+<ul>
+  <li><strong>Hardware:</strong> <code>Win32_Processor</code>, <code>Win32_VideoController</code>, <code>Win32_BIOS</code>, <code>Win32_BaseBoard</code></li>
+  <li><strong>Registry:</strong> GameBar, GameDVR, temas, Explorer, AdvertisingInfo, StartupApproved, chaves <code>Software\OsukTune\*</code></li>
+  <li><strong>Rede:</strong> <code>HttpWebRequest</code>, <code>WebClient</code>, <code>Socket</code>, medição e aplicação de DNS, <code>ipconfig /flushdns</code></li>
+  <li><strong>Atualizações:</strong> <code>Microsoft.Update.Session</code>, <code>winget.exe</code></li>
+  <li><strong>Arquivos:</strong> limpeza de <code>.tmp</code>, caches de navegadores e launchers, temporários, <code>pro.license</code></li>
+  <li><strong>Interface:</strong> abertura de <code>ms-settings:*</code>, <code>devmgmt.msc</code>, <code>ncpa.cpl</code>, <code>msinfo32.exe</code></li>
+</ul>
+<p>As funções são compatíveis com a descrição de “otimização”. Em grande parte, correspondem a ajustes já disponíveis no próprio Windows.</p>
+
+<h3>URLs incorporadas</h3>
+<pre><code>osuk-tune.vercel.app
+osuk-tune.vercel.app/api/price
+osuk-tune.ochrenook.chatgpt.site/#planos
+discord.gg/sg2b7gfcVM
+discord.gg/X3Ap3CNPxs
+cdn.cloudflare.steamstatic.com/steam/apps/</code></pre>
+
+<h2 id="paginas">6. Dados das páginas</h2>
+<p><code>GET /api/price</code> retornou:</p>
+<pre><code>{"price":3690,"offerEnds":null,"enabled":true}</code></pre>
+<p>A página de planos anuncia R$ 36,90 (60% de desconto sobre R$ 92,25), pagamento único via Pix e ativação por código no aplicativo.</p>
+
+<table>
+  <thead><tr><th>Item</th><th>vercel.app</th><th>chatgpt.site</th></tr></thead>
+  <tbody>
+    <tr><td>Status</td><td>“beta 1.02 disponível”</td><td>“Aguardando lançamento”</td></tr>
+    <tr><td>Download</td><td>ativo</td><td>“indisponível”</td></tr>
+    <tr><td>Preço</td><td>R$ 36,90</td><td>“serão anunciados aqui”</td></tr>
+    <tr><td>Desempenho</td><td>“Exemplo ilustrativo”</td><td>“Simulação”</td></tr>
+    <tr><td>Discord</td><td>convite sg2b7gfcVM</td><td>convite X3Ap3CNPxs</td></tr>
+  </tbody>
+</table>
+
+<p>A página de conta implementa login por e-mail/senha (<code>/api/login</code>, <code>/api/register</code>) e autenticação com Google/Discord. A política de privacidade informa armazenamento de e-mail, nome, foto, método de login e histórico de pedidos. O executável traz a string “Licença online · indisponível nesta edição local”.</p>
+
+<h2 id="runtime">7. Execução isolada</h2>
+<p>O binário foi executado em Wine com prefix dedicado. A interface iniciou e consultou WMI para CPU, GPU, BIOS e serviços. O processo parou em uma limitação do componente <code>wbemprox</code> (<code>RtlpWaitForCriticalSection ... wait timed out</code>), antes das rotinas de otimização e ativação.</p>
+<p>Nessa janela não foram observadas conexões de rede ativas nem criação de chaves <code>Software\OsukTune</code> ou de <code>pro.license</code> no prefix. O resultado cobre apenas o trecho executado.</p>
+
+<h2 id="limites">8. Limites</h2>
+<ul>
+  <li>Não foi possível executar as rotinas de otimização nem validar a licença em um Windows real.</li>
+  <li>Não houve acesso a contas, pagamentos ou sistemas internos do serviço.</li>
+  <li>A identidade do registrante do domínio <code>chatgpt.site</code> não foi determinada.</li>
+  <li>A análise não estabelece intenção maliciosa nem dano a terceiros.</li>
+</ul>
+
+<h2 id="conclusao">9. Conclusão técnica</h2>
+<p>O executável corresponde a um aplicativo .NET de painel de diagnóstico e ajustes do Windows. Suas capacidades confirmadas incluem limpeza de arquivos, leitura de hardware, alteração de DNS, consulta de atualizações e modificação de configurações do sistema.</p>
+<p>A divulgação associa o produto a ganhos de FPS que os próprios sites classificam como simulação. As páginas vinculadas apresentam status contraditório quanto ao lançamento e à disponibilidade de preços. O binário não possui assinatura digital e usa identificadores divergentes entre o arquivo, os metadados Win32 e o módulo .NET.</p>
+<div class="callout"><p>Não foram encontrados, no escopo analisado, indícios de keylogging, injeção de processos, persistência oculta ou exfiltração de dados. A execução em Wine não chegou às funções de otimização, portanto não permite concluir sobre o comportamento dessas funções em um Windows real.</p></div>
+
+<footer>
+  <p>Texto integral também disponível em <a href="analise.md">analise.md</a>.</p>
+  <p>Evidências completas — hashes, metadados, strings, capturas e logs — organizadas localmente no pacote <code>osuk-evidencias/</code>. Nenhum executável foi redistribuído nesta publicação.</p>
+</footer>
+
+</div>
+</body>
+</html>
