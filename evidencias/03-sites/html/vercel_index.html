@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080c">
+  <title>OsukTune beta 1.02 — Otimização para Windows</title>
+  <meta name="description" content="Acompanhe o desempenho do PC, ajuste o Windows para jogos e libere espaço com o OsukTune. Baixe a versão gratuita em português.">
+  <link rel="canonical" href="https://osuk-tune.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OsukTune">
+  <meta property="og:title" content="OsukTune beta 1.02 — Otimização para Windows">
+  <meta property="og:description" content="Acompanhe o desempenho do PC, ajuste o Windows para jogos e libere espaço com o OsukTune. Baixe a versão gratuita em português.">
+  <meta property="og:url" content="https://osuk-tune.vercel.app/">
+  <meta property="og:image" content="https://osuk-tune.vercel.app/assets/dashboard.png">
+  <meta property="og:image:alt" content="Painel de desempenho do OsukTune">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/orbit.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/locales.js"></script>
+  <script defer src="assets/profile.js?v=1"></script>
+  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/footer.css">
+  <script defer src="assets/footer.js"></script>
+  <link rel="stylesheet" href="assets/profile.css?v=1">
+</head>
+<body>
+  <div class="cursor-halo" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="windows" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M1 1h10.3v10.3H1zm11.7 0H23v10.3H12.7zM1 12.7h10.3V23H1zm11.7 0H23V23H12.7z"/>
+      </symbol>
+      <symbol id="discord" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M20.3 4.37a19.8 19.8 0 0 0-4.88-1.52l-.61 1.24a18.6 18.6 0 0 0-5.59 0L8.58 2.85A19.7 19.7 0 0 0 3.7 4.37C.61 8.94-.32 13.4.1 17.78a19.7 19.7 0 0 0 5.97 3.03l1.24-2.03a12.5 12.5 0 0 1-1.92-.94l.47-.36a14.1 14.1 0 0 0 12.26 0l.48.37a14 14 0 0 1-1.91.93l1.23 2.03a19.6 19.6 0 0 0 5.96-3.03c.5-5.07-.87-9.48-3.58-13.41ZM8.02 15.18c-1.18 0-2.15-1.08-2.15-2.42s.94-2.43 2.15-2.43 2.19 1.1 2.16 2.43c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.94-2.43 2.15-2.43 2.19 1.1 2.16 2.43c0 1.34-.95 2.42-2.16 2.42Z"/>
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="undo" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="package" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+      <symbol id="tag" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+      <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4.5 16Q3 16 3 14.5v-10Q3 3 4.5 3h10Q16 3 16 4.5"/></symbol>
+      <symbol id="crown" viewBox="0 0 24 24"><path d="M4 16 2 5l6 5 4-7 4 7 6-5-2 11zM5 20h14" fill="#ffcb55" stroke="#ffcb55"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 5a3.5 3.5 0 0 1 0 6m2 3a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 12-13h-8z"/></symbol>
+    <symbol id="controls" viewBox="0 0 24 24"><circle cx="8" cy="6" r="2.5"/><circle cx="16" cy="17" r="2.5"/><path d="M2 6h3m6 0h11M2 17h11m6 0h3"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M4 17a9.4 9.4 0 1 1 4 3l-6 2z"/></symbol>
+    <symbol id="headset" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 1 1 18 0v4M3 12h4v8H5a2 2 0 0 1-2-2zm18 0h-4v8h2a2 2 0 0 0 2-2z"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M4 17c4-4-2-14 8-14s4 10 8 14zM10 21q2 2 4 0"/></symbol>
+    <symbol id="wrench" viewBox="0 0 24 24"><path d="m14 7 4-4a6 6 0 0 0-8 7l-7 7a2.8 2.8 0 0 0 4 4l7-7a6 6 0 0 0 7-8l-4 4z"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#inicio"><img class="orbit-mark" src="assets/orbit.svg" width="40" height="40" alt="">OsukTune</a>
+      <nav id="links" aria-label="Principal">
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#comparar">Antes e depois</a>
+        <a href="planos.html">Planos</a>
+        <a href="#comunidade">Comunidade</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a class="discord" href="https://discord.gg/sg2b7gfcVM" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#discord"/></svg>Discord</a>
+      </nav>
+      <div class="actions">
+        <div class="locale">
+          <select id="language" aria-label="Idioma">
+            <option value="pt" lang="pt-BR">Português</option>
+            <option value="en" lang="en">English</option>
+            <option value="es" lang="es">Español</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="ru" lang="ru">Русский</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+          </select>
+          <button id="language-toggle" aria-label="Idioma" aria-controls="languages" aria-haspopup="listbox" aria-expanded="false" hidden>
+            <img id="active-flag" width="23" height="16" alt="">
+            <span></span>
+            <svg aria-hidden="true"><use href="#chevron"/></svg>
+          </button>
+          <div id="languages" role="listbox" aria-label="Idioma" hidden></div>
+        </div>
+        <a class="account-link" data-account href="conta.html" aria-label="Entrar"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></svg><span>Entrar</span></a>
+        <a class="button white" data-download href="downloads/OsukTune-beta-1.02.exe" download="OsukTune-beta-1.02.exe"><svg aria-hidden="true"><use href="#download"/></svg>Baixar grátis</a>
+        <button class="icon hamburger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="inicio" aria-labelledby="title">
+      <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="starlight" aria-hidden="true"></div>
+      <div class="planet" aria-hidden="true">
+        <div class="saturn">
+          <div class="sphere"></div>
+          <div class="orbit"><i></i></div>
+        </div>
+      </div>
+      <div class="intro">
+        <a class="version" data-download href="downloads/OsukTune-beta-1.02.exe" download="OsukTune-beta-1.02.exe">beta 1.02 disponível <svg aria-hidden="true"><use href="#chevron"/></svg></a>
+        <h1 id="title">Seu PC em <span>outro nível.</span></h1>
+        <p>Otimize o Windows em busca de mais FPS nos jogos.<br> Com o OsukTune, você tem o controle de cada ajuste.</p>
+        <div class="ctas">
+          <a class="button violet" data-download href="downloads/OsukTune-beta-1.02.exe" download="OsukTune-beta-1.02.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Baixar para Windows</a>
+        </div>
+        <ul class="highlights">
+          <li><svg aria-hidden="true"><use href="#check"/></svg>Grátis</li>
+          <li><svg aria-hidden="true"><use href="#windows"/></svg>Para Windows</li>
+          <li><svg aria-hidden="true"><use href="#undo"/></svg>Ajustes reversíveis no FPS Boost</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <div class="horizon" aria-hidden="true"></div>
+        <div class="frame">
+          <video id="hero-video" width="1432" height="804" autoplay muted loop playsinline disablepictureinpicture poster="assets/dashboard.png" src="assets/osuk.mp4" aria-label="OsukTune em modo de teste"></video>
+        </div>
+      </div>
+    </section>
+    <section id="comparar" class="wrap centered reveal" aria-labelledby="compare-title">
+      <p class="label">Desempenho nos jogos</p>
+      <h2 id="compare-title">Antes e depois</h2>
+      <p class="lead">Escolha um jogo e compare suas medições de FPS.</p>
+      <div class="games" role="group" aria-label="Escolher jogo">
+        <button data-game="cs2" aria-pressed="true" style="--color:#ffba59"><img src="assets/cs2.webp" width="480" height="270" alt="" loading="lazy"><span>CS2</span><svg aria-hidden="true"><use href="#check"/></svg></button>
+        <button data-game="valorant" aria-pressed="false" style="--color:#ff7a85"><img src="assets/valorant.webp" width="480" height="270" alt="" loading="lazy"><span>Valorant</span><svg aria-hidden="true"><use href="#check"/></svg></button>
+        <button data-game="fortnite" aria-pressed="false" style="--color:#69ddf9"><img src="assets/fortnite.webp" width="480" height="270" alt="" loading="lazy"><span>Fortnite</span><svg aria-hidden="true"><use href="#check"/></svg></button>
+        <button data-game="gta" aria-pressed="false" style="--color:#62e1af"><img src="assets/gta.webp" width="480" height="270" alt="" loading="lazy"><span>GTA V</span><svg aria-hidden="true"><use href="#check"/></svg></button>
+        <button data-game="minecraft" aria-pressed="false" style="--color:#aae86b"><img src="assets/minecraft.webp" width="480" height="270" alt="" loading="lazy"><span>Minecraft</span><svg aria-hidden="true"><use href="#check"/></svg></button>
+        <button data-game="lol" aria-pressed="false" style="--color:#efce76"><img src="assets/lol.webp" width="480" height="270" alt="" loading="lazy"><span>League of Legends</span><svg aria-hidden="true"><use href="#check"/></svg></button>
+      </div>
+      <div class="comparison">
+      <div class="measurement">
+        <h3 id="game-title">CS2</h3>
+        <p class="compare-intro">Meça o FPS médio na mesma cena do jogo, com a mesma resolução e qualidade gráfica.</p>
+        <div class="readings">
+          <label>Antes<span><input id="before" type="number" aria-describedby="fps-error" inputmode="decimal" min="0.1" max="9999" step="any" value="100" aria-label="FPS antes dos ajustes"> FPS</span></label>
+          <label>Depois<span><input id="after" type="number" aria-describedby="fps-error" inputmode="decimal" min="0" max="9999" step="any" value="124" aria-label="FPS depois dos ajustes"> FPS</span></label>
+        </div>
+        <p class="field-error" id="fps-error" role="alert" hidden>Use valores de até 9.999 FPS. O valor inicial deve ser de pelo menos 0,1 FPS.</p>
+      </div>
+      <figure class="benchmark">
+        <figcaption>
+          <span id="example">Exemplo ilustrativo</span>
+          <output for="before after" id="delta" aria-label="Variação de FPS">+24%</output>
+        </figcaption>
+        <div class="bars" aria-hidden="true">
+          <div>Antes <b>100 FPS</b></div>
+          <div>Depois <b>124 FPS</b></div>
+        </div>
+        <p id="source-note">Valores de exemplo. O desempenho varia de acordo com o PC e o jogo.</p>
+      </figure>
+      </div>
+    </section>
+    <section id="comunidade" class="wrap centered reveal" aria-labelledby="community-title">
+      <p class="label">Comunidade</p>
+      <h2 id="community-title">Entre no nosso <span>Discord</span></h2>
+      <div class="community">
+        <img class="server-banner" src="assets/discord.webp" width="960" height="540" loading="lazy" alt="OSUK OTIMIZERS">
+        <div class="community-info">
+          <h3 class="brand"><img class="orbit-mark" src="assets/orbit.svg" width="40" height="40" alt="">OSUK OTIMIZERS</h3>
+          <div class="server-faces" aria-hidden="true"><img src="assets/avatar-louro.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/valorant.webp" alt="" width="30" height="30" loading="lazy"><img src="assets/avatar-trilha.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/avatar-sasuke.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/cs2.webp" alt="" width="30" height="30" loading="lazy"><span>+99</span></div>
+          <ul>
+        <li><svg aria-hidden="true"><use href="#chat"/></svg>Tire dúvidas com quem já otimizou o PC</li>
+        <li><svg aria-hidden="true"><use href="#headset"/></svg>Abra um ticket de suporte no Discord</li>
+        <li><svg aria-hidden="true"><use href="#bell"/></svg>Receba avisos de atualização em primeira mão</li>
+        <li><svg aria-hidden="true"><use href="#wrench"/></svg>Sugira melhorias para a próxima versão</li>
+      </ul>
+          <a class="button violet" href="https://discord.gg/sg2b7gfcVM" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#discord"/></svg>Entrar no Discord</a>
+        </div>
+      </div>
+    </section>
+    <section id="baixar" class="wrap centered reveal" aria-labelledby="download-title">
+      <p class="availability">Download gratuito</p>
+      <h2 id="download-title">Baixe o OsukTune gratuitamente</h2>
+      <p class="download-copy">Comece sem cartão e sem criar conta. Confira o desempenho do seu PC, libere espaço e escolha quais ajustes aplicar no Windows.</p>
+      <a class="button violet" data-download href="downloads/OsukTune-beta-1.02.exe" download="OsukTune-beta-1.02.exe"><svg aria-hidden="true"><use href="#download"/></svg>Baixar grátis</a>
+      <p class="file-size"><svg aria-hidden="true"><use href="#package"/></svg><strong>2,1 MB</strong> · OsukTune beta 1.02</p>
+      <ul class="download-meta"><li><svg aria-hidden="true"><use href="#windows"/></svg>Windows 10 / 11</li><li><svg aria-hidden="true"><use href="#check"/></svg>Sem mensalidade</li><li><svg aria-hidden="true"><use href="#undo"/></svg>Ajustes reversíveis no FPS Boost</li></ul>
+      <ul class="download-stats">
+      <li><span class="icon"><svg aria-hidden="true"><use href="#users"/></svg></span><strong>32</strong>usuários</li>
+      <li><span class="icon"><svg aria-hidden="true"><use href="#bolt"/></svg></span><strong data-optimizations>+9.200</strong>otimizações feitas</li>
+      <li><span class="icon"><svg aria-hidden="true"><use href="#discord"/></svg></span><strong data-total-members>8.348</strong>no Discord</li>
+      <li><span class="icon"><svg aria-hidden="true"><use href="#controls"/></svg></span><strong>11</strong>categorias de FPS Boost</li>
+    </ul>
+    </section>
+    <section id="duvidas" class="wrap reveal">
+      <div>
+        <p class="label">Dúvidas</p>
+        <h2>Perguntas frequentes</h2>
+        <p class="faq-intro">O que saber antes de instalar o OsukTune.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Quanto FPS vou ganhar?</summary>
+          <p>O resultado depende do jogo, do hardware e da configuração atual do Windows. Compare o mesmo trecho do jogo antes e depois de cada ajuste para saber o que funciona no seu PC.</p>
+        </details>
+          <details><summary>Os ajustes podem afetar o Windows?</summary><p>Sim. Desativar um serviço pode afetar outros aplicativos. Leia a descrição e teste um ajuste por vez.</p></details>
+          <details>
+          <summary>Posso desfazer as mudanças?</summary>
+          <p>No FPS Boost, você pode reverter os ajustes compatíveis individualmente. Já a limpeza exclui arquivos de forma permanente. Revise a seleção antes de confirmar.</p>
+        </details>
+          <details>
+          <summary>O que preciso para usar o OsukTune?</summary>
+          <p>Você precisa de um PC com Windows e permissão de administrador. O aplicativo está em português do Brasil.</p>
+        </details>
+          <details><summary>Preciso pagar para usar?</summary><p>Você pode usar o plano Grátis sem cartão. Ele inclui limpeza de temporários e quatro categorias de FPS Boost.</p></details>
+          <details><summary>Preciso criar uma conta?</summary><p>O download é livre. Para comprar o Pro e consultar seu código de ativação, entre na sua conta.</p></details>
+          <details><summary>O que o Pro libera?</summary><p>As 11 categorias de FPS Boost, Input Lag, Game Boost, atualizações de drivers e personalização do Windows.</p></details>
+          <details><summary>O Pro é uma assinatura?</summary><p>Não. Você paga uma vez pela licença vitalícia, sem mensalidade nem renovação automática.</p></details>
+          <details>
+          <summary>Como ativo o Pro?</summary>
+          <p>Após a confirmação do pagamento, copie o código na sua conta. No aplicativo, clique em “Desbloquear o Pro”, cole o código e selecione “Ativar licença”.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="osuk-footer"></footer>
+  
+</body>
+</html>
+
+
+
+
+
+

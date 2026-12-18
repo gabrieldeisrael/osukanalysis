@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planos OsukTune</title>
+  <meta name="description" content="Compare o plano Grátis e o Pro vitalício do OsukTune.">
+  <link rel="canonical" href="https://osuk-tune.vercel.app/planos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OsukTune">
+  <meta property="og:title" content="Planos OsukTune">
+  <meta property="og:description" content="Compare o plano Grátis e o Pro vitalício do OsukTune.">
+  <meta property="og:url" content="https://osuk-tune.vercel.app/planos.html">
+  <meta property="og:image" content="https://osuk-tune.vercel.app/assets/dashboard.png">
+  <meta property="og:image:alt" content="Painel de desempenho do OsukTune">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/orbit.svg">
+  <link rel="stylesheet" href="assets/plans.css">
+  <script defer src="assets/locales.js"></script>
+  <script defer src="assets/profile.js?v=1"></script>
+  <script defer src="assets/plans.js"></script>
+  <link rel="stylesheet" href="assets/footer.css">
+  <script defer src="assets/footer.js"></script>
+  <link rel="stylesheet" href="assets/profile.css?v=1">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="discord" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M20.3 4.37a19.8 19.8 0 0 0-4.88-1.52l-.61 1.24a18.6 18.6 0 0 0-5.59 0L8.58 2.85A19.7 19.7 0 0 0 3.7 4.37C.61 8.94-.32 13.4.1 17.78a19.7 19.7 0 0 0 5.97 3.03l1.24-2.03a12.5 12.5 0 0 1-1.92-.94l.47-.36a14.1 14.1 0 0 0 12.26 0l.48.37a14 14 0 0 1-1.91.93l1.23 2.03a19.6 19.6 0 0 0 5.96-3.03c.5-5.07-.87-9.48-3.58-13.41ZM8.02 15.18c-1.18 0-2.15-1.08-2.15-2.42s.94-2.43 2.15-2.43 2.19 1.1 2.16 2.43c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.94-2.43 2.15-2.43 2.19 1.1 2.16 2.43c0 1.34-.95 2.42-2.16 2.42Z"/>
+  </symbol>
+  <symbol id="login" viewBox="0 0 24 24"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M3 12h12m-5-5 5 5-5 5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="pulse" viewBox="0 0 28 24"><path d="M1 12h5l4-6 4 11 3-7 2 3 2-1h6"/></symbol>
+  <symbol id="gauge" viewBox="0 0 24 24"><path d="M4 18a10 10 0 1 1 16 0M12 13l5-6"/><circle cx="12" cy="13" r="1"/></symbol>
+  <symbol id="rocket" viewBox="0 0 24 24"><path d="M6.5 12C10 5 15 2 22 2c0 7-3 12-10 15.5zM9 8H5l-3 5 5-.5m9 2.5v4l-5 3 .5-5M6 16c-3 0-3 2-4 6 4-1 6-1 6-4"/><circle cx="16" cy="8" r="2"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 17a9.4 9.4 0 1 1 4 3l-6 2z"/></symbol>
+  <symbol id="headset" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 1 1 18 0v4M3 12h4v8H5a2 2 0 0 1-2-2zm18 0h-4v8h2a2 2 0 0 0 2-2z"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M4 17c4-4-2-14 8-14s4 10 8 14zM10 21q2 2 4 0"/></symbol>
+  <symbol id="wrench" viewBox="0 0 24 24"><path d="m14 7 4-4a6 6 0 0 0-8 7l-7 7a2.8 2.8 0 0 0 4 4l7-7a6 6 0 0 0 7-8l-4 4z"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M5 15h5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5zm-4 10 3 3 5-6"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 5a3.5 3.5 0 0 1 0 6m2 3a5 5 0 0 1 4 5v2"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 12-13h-8z"/></symbol>
+  <symbol id="controls" viewBox="0 0 24 24"><circle cx="8" cy="6" r="2.5"/><circle cx="16" cy="17" r="2.5"/><path d="M2 6h3m6 0h11M2 17h11m6 0h3"/></symbol>
+  <symbol id="pad" viewBox="0 0 24 24"><path d="M9 6H7q-3 0-4 4l-1 6q0 5 4 2l3-3h6l3 3q4 3 4-2l-1-6q-1-4-4-4zm-3 5h4m-2-2v4m7-2h.2m2.8-2h.2"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-7 8h6"/></symbol>
+</svg>
+<header>
+  <a class="brand" href="index.html"><img src="assets/orbit.svg" width="33" height="33" alt="">OsukTune</a>
+  <nav id="navigation" aria-label="Principal">
+    <a href="index.html#inicio">Início</a>
+    <a href="#resultados">Antes e depois</a>
+    <a href="#planos" aria-current="page">Planos</a>
+    <a href="#comunidade">Comunidade</a>
+    <a href="index.html#duvidas">Dúvidas</a>
+  </nav>
+  <div class="actions">
+    <label class="locale">
+      <img id="current-flag" src="assets/pt.png" alt="" width="20" height="15">
+      <span id="current-code">PT</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      <select id="language" aria-label="Idioma">
+        <option value="pt" lang="pt-BR">Português</option>
+        <option value="en" lang="en">English</option>
+        <option value="es" lang="es">Español</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="ru" lang="ru">Русский</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+      </select>
+    </label>
+    <a class="button login" href="conta.html" aria-label="Entrar"><svg aria-hidden="true"><use href="#login"/></svg><span>Entrar</span></a>
+    <a class="button download" href="downloads/OsukTune-beta-1.02.exe" download="OsukTune-beta-1.02.exe">Baixar grátis</a>
+    <button type="button" id="toggle-nav" aria-label="Menu" aria-controls="navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <section id="planos" aria-labelledby="title">
+    <h1 id="title"><span>Pague uma vez.</span> <span>Tenha todos os ajustes.</span> <span>Jogue no seu ritmo.</span></h1>
+    <p class="offer" data-promo>60% de desconto no Pro vitalício por tempo limitado</p>
+    <div class="plans">
+      <article class="panel free">
+        <h2><span class="icon"><svg aria-hidden="true"><use href="#gauge"/></svg></span>Grátis</h2>
+        <p>Para conhecer o OsukTune.</p>
+        <div class="cost">
+          <strong>R$ 0</strong>
+          <p>Para sempre, sem cartão</p>
+          <a class="button secondary" href="downloads/OsukTune-beta-1.02.exe" download="OsukTune-beta-1.02.exe">Baixar grátis</a>
+        </div>
+        <h3><strong>4</strong> categorias de FPS Boost</h3>
+        <ul class="features">
+          <li>FPS Boost básico</li>
+          <li>Debloat básico</li>
+          <li>Limpeza de arquivos temporários</li>
+          <li>Memória, inicialização, Apps e DNS</li>
+        </ul>
+      </article>
+      <article class="panel pro">
+        <div class="best">Mais completo</div>
+        <h2><span class="icon"><svg aria-hidden="true"><use href="#rocket"/></svg></span>Pro</h2>
+        <p>Todos os ajustes em uma licença vitalícia.</p>
+        <div class="cost">
+          <div class="promo" data-promo><s>R$ 92,25</s><span>60% OFF</span></div>
+          <div class="price"><strong id="pro-price" data-price>R$ 36,90</strong> pagamento único</div>
+          <p class="accent">Ativação por código no aplicativo</p>
+          <p>Licença vitalícia, sem mensalidade</p>
+          <a class="button" data-account href="checkout.html">Comprar Pro</a>
+        </div>
+        <h3><strong>11</strong> categorias de FPS Boost</h3>
+        <ul class="features">
+          <li>FPS Boost para jogos, CPU, GPU e rede</li>
+          <li>Input Lag para mouse e teclado</li>
+          <li>Game Boost para jogos da Steam</li>
+          <li>Atualizações de drivers e programas</li>
+          <li>Perfis por jogo</li>
+          <li>Debloat avançado</li>
+          <li>Limpeza do Windows</li>
+          <li>Otimização rápida</li>
+          <li>Visual e preferências do Windows</li>
+          <li>Gerenciamento de serviços</li>
+          <li class="planned">Cargo e suporte prioritário no Discord <small>Em breve</small></li>
+          <li class="planned">ISO personalizada <small>Em breve</small></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#pulse"/></svg></div>
+
+  <section id="resultados" aria-labelledby="results-title">
+    <div class="reveal">
+      <h2 id="results-title">Antes e depois,<br><span>jogo por jogo.</span></h2>
+      <p>Simulações de FPS. Para comparar no seu PC, repita cada teste antes e depois dos ajustes.</p>
+    </div>
+    <div class="games">
+      <article class="panel reveal">
+        <div class="game-cover">
+          <img src="assets/cs2.webp" width="480" height="270" loading="lazy" alt="">
+          <h3>Counter-Strike 2</h3>
+          <span>Exemplo ilustrativo</span>
+        </div>
+        <p>Reproduza o mesmo trecho de uma partida gravada, com a câmera no mesmo jogador.</p>
+        <div class="bars">
+          <p>Antes <span><b>100</b> FPS</span></p><div style="--length:80.65%"></div>
+          <p>Depois <span><b>124</b> FPS</span></p><div></div>
+        </div>
+      </article>
+      <article class="panel reveal">
+        <div class="game-cover">
+          <img src="assets/valorant.webp" width="480" height="270" loading="lazy" alt="">
+          <h3>Valorant</h3>
+          <span>Exemplo ilustrativo</span>
+        </div>
+        <p>No campo de treino, use as mesmas habilidades na mesma ordem e posição.</p>
+        <div class="bars">
+          <p>Antes <span><b>180</b> FPS</span></p><div style="--length:87.8%"></div>
+          <p>Depois <span><b>205</b> FPS</span></p><div></div>
+        </div>
+      </article>
+      <article class="panel reveal">
+        <div class="game-cover">
+          <img src="assets/fortnite.webp" width="480" height="270" loading="lazy" alt="">
+          <h3>Fortnite</h3>
+          <span>Exemplo ilustrativo</span>
+        </div>
+        <p>No modo Criativo, repita a mesma construção na mesma ilha, sem mudar os gráficos.</p>
+        <div class="bars">
+          <p>Antes <span><b>90</b> FPS</span></p><div style="--length:82.57%"></div>
+          <p>Depois <span><b>109</b> FPS</span></p><div></div>
+        </div>
+      </article>
+    </div>
+    <p class="note"><a href="index.html#comparar">Comparar meu FPS</a></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#pulse"/></svg></div>
+
+  <section id="comunidade" class="panel reveal" aria-labelledby="discord-title">
+    <div>
+      <div class="identity">
+        <img src="assets/orbit.svg" alt="" width="41" height="41">
+        <div><h2 id="discord-title">OSUK OTIMIZERS</h2><p>Servidor oficial no Discord</p></div>
+      </div>
+      <div class="members" data-discord-stats>
+        <div><strong data-members>8.348</strong>membros</div>
+        <div><strong data-online>308</strong>online no Discord</div><small data-snapshot>15/12/2026</small>
+      </div>
+      <div class="server-faces" aria-hidden="true"><img src="assets/avatar-louro.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/valorant.webp" alt="" width="30" height="30" loading="lazy"><img src="assets/avatar-trilha.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/avatar-sasuke.jpg" alt="" width="30" height="30" loading="lazy"><img src="assets/cs2.webp" alt="" width="30" height="30" loading="lazy"><span>+99</span></div>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#chat"/></svg>Tire dúvidas com quem já otimizou o PC</li>
+        <li><svg aria-hidden="true"><use href="#headset"/></svg>Abra um ticket de suporte no Discord</li>
+        <li><svg aria-hidden="true"><use href="#bell"/></svg>Receba avisos de atualização em primeira mão</li>
+        <li><svg aria-hidden="true"><use href="#wrench"/></svg>Sugira melhorias para a próxima versão</li>
+      </ul>
+    </div>
+    <a class="button" href="https://discord.gg/sg2b7gfcVM" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#discord"/></svg>Entrar no Discord</a>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#pulse"/></svg></div>
+
+  <section class="panel stats reveal" aria-label="Planos">
+    <ul>
+      <li><span class="icon"><svg aria-hidden="true"><use href="#users"/></svg></span><strong>32</strong>usuários</li>
+      <li><span class="icon"><svg aria-hidden="true"><use href="#bolt"/></svg></span><strong data-optimizations>+9.200</strong>otimizações feitas</li>
+      <li><span class="icon"><svg aria-hidden="true"><use href="#discord"/></svg></span><strong data-total-members>8.348</strong>no Discord</li>
+      <li><span class="icon"><svg aria-hidden="true"><use href="#controls"/></svg></span><strong>11</strong>categorias de FPS Boost</li>
+    </ul>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#shield"/></svg>Pagamento via Pix pela Torviko</li>
+      <li><svg aria-hidden="true"><use href="#card"/></svg>Compra única, sem mensalidade</li>
+      <li><svg aria-hidden="true"><use href="#bolt"/></svg>Ativação por código</li>
+    </ul>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#pulse"/></svg></div>
+
+  <section id="compra" class="panel reveal" aria-labelledby="buy-title">
+    <h2 id="buy-title">Pronto para jogar com o Pro?</h2>
+    <p>Após a confirmação do Pix, copie o código na sua conta e ative o Pro no aplicativo.</p>
+    <a class="button" data-final-pro href="checkout.html">Comprar Pro <span data-price>R$ 36,90</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </section>
+</main>
+<footer class="osuk-footer"></footer>
+</body>
+</html>
+

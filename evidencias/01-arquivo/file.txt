@@ -1,0 +1,1 @@
+OsukTune-beta-1.02.exe: PE32 executable for MS Windows 4.00 (GUI), Intel i386 Mono/.Net assembly, 3 sections

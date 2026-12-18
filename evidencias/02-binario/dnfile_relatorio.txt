@@ -1,0 +1,16 @@
+Assembly: OsukTune-1.21
+Module: OsukTune-1.21.exe
+TypeDef 58 MethodDef 355 Field 339 TypeRef 249
+
+AssemblyRefs:
+  System.Windows.Forms 4 0
+  mscorlib 4 0
+  System.Drawing 4 0
+  System 4 0
+  System.Core 4 0
+  System.Management 4 0
+  System.ServiceProcess 4 0
+  OsukDisplay31 0 0
+
+ManifestResource:
+  Display 0x0

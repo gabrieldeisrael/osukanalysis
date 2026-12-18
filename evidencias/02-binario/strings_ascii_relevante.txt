@@ -1,0 +1,42 @@
+contains the above copyright notice and this license. These can be
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+distributed under any other license. The requirement for fonts to
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware>
+Holder(s) under this license and clearly marked as such. This may
+however, cannot be released under any other type of license. The
+https://scripts.sil.org/OFL
+HttpWebRequest
+license
+licensePath
+ManagementObject
+ManagementObjectCollection
+ManagementObjectEnumerator
+ManagementObjectSearcher
+must be distributed entirely under this license, and must not be
+OsukDisplay31
+OsukDisplay31.dll
+OsukProPublicKey
+OsukTune-1.21
+OsukTune-1.21.exe
+ProcessStartInfo
+Registry
+RegistryHive
+RegistryKey
+registryPath
+RegistryValueKind
+RegistryValueOptions
+RegistryView
+remain under this license does not apply to any document created
+requirement for fonts to remain under this license does not apply
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+Socket
+SocketException
+System.Net
+System.Net.NetworkInformation
+System.Net.Sockets
+The goals of the Open Font License (OFL) are to stimulate worldwide
+The OFL allows the licensed fonts to be used, studied, modified and
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license becomes null and void if any of the above conditions are
+This license is copied below, and is also available with a FAQ at:
+WebClient

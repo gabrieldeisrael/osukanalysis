@@ -1,0 +1,482 @@
+OSUK animation clock
+Software\Microsoft\GameBar
+AutoGameModeEnabled
+Software\Microsoft\Windows\CurrentVersion\Run
+Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run
+Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages
+OSUK TUNE
+Abrir planos do OSUK
+es e atividade
+Fechar OSUK
+Planos OSUK
+Game Boost
+Processos
+O que o OSUK fez por voc
+Verificando arquivos tempor
+Carga do processador: 
+Modo de Jogo ativado. Verificando os ajustes dispon
+ tempor
+Modo de Jogo ativado. 
+Tempor
+Ativado
+tempor
+Perfil OSUK
+Central de atividade
+https
+https://osuk-tune.vercel.app/planos.html?lang=pt
+https://discord.gg/sg2b7gfcVM
+discord
+Comunidade OSUK
+Modo de Jogo ativado. Jogo selecionado: 
+ms-settings:windowsupdate
+Windows Update
+ms-settings:windowsupdate-history
+Windows Update 
+ms-settings:windowsupdate-optionalupdates
+Windows Update 
+ Ativar ou desativar recursos do Windows
+Aplicativos 
+ Aplicativos instalados
+Aplicativos 
+OSUK Tune
+license-field
+Minha conta
+Licen
+Identificando processador, mem
+Tempo de leitura do hardware esgotado
+appcache
+librarycache
+HKEY_CURRENT_USER\Software\Valve\Steam
+HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam
+steam://rungameid/
+SELECT Name,NumberOfCores FROM Win32_Processor
+SELECT TotalPhysicalMemory FROM Win32_ComputerSystem
+SELECT Name FROM Win32_VideoController
+https://cdn.cloudflare.steamstatic.com/steam/apps/
+o nativa e reduza primeiro os efeitos.
+rea que a GPU precisa desenhar.
+Desativada
+Acrescenta sombras de contato; desligar pode ajudar quando a GPU limita o desempenho.
+Desativado ou baixo
+Ative apenas se notar cortes na imagem
+Desativada para priorizar resposta
+Desativado
+Ative somente o recurso compat
+Ativado durante a sess
+Feche aplicativos pesados antes de jogar. A recomenda
+Desativa as Teclas de Filtragem (FilterKeys), que podem ignorar toques breves ou repetidos. As prefer
+Desativar Teclas de ader
+Desliga Sticky Keys e seu atalho de ativa
+Desativar Teclas de Altern
+Software\OsukTune\InputSettings
+ ativo
+Estimativa: 
+ tentativas
+ativos no Windows
+HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\CentralProcessor\0
+ProcessorNameString
+Processador
+Processadores l
+SELECT Name,DriverVersion FROM Win32_VideoController
+Abra o OsukTune como administrador para editar esta pol
+ estava ativo. O OSUK n
+Comparar e aplicar ajustes dos planos de energia   
+ms-settings:gaming-gamedvr
+Impede que aplicativos usem o identificador de publicidade deste usu
+Ativa o Modo de Jogo do Windows para este perfil.
+o em segundo plano da Game Bar durante os jogos.
+digo? Ative sua licen
+Admin
+ no OSUK   
+Software\Microsoft\DirectX\UserGpuPreferences
+Software\OsukTune\GameGpuBackups
+Planos de energia
+Plano ativo: 
+O plano ativo mudou. Feche e abra o painel novamente.
+Software\OsukTune\PowerIndexBackups
+OsukTune beta 
+OsukTune
+Abertura do OsukTune. Clique ou pressione Esc para pular.
+SOFTWARE\Microsoft\Windows NT\CurrentVersion
+Software\Policies\Microsoft\Windows\DataCollection
+Desativar inicializa
+Desativa a inicializa
+Desativar Hist
+rico de Atividades
+Desativa o feed, a publica
+o e o envio de novas atividades nos componentes compat
+Software\Policies\Microsoft\Windows\System
+Desativa a coleta de dados lingu
+Software\Microsoft\Windows\CurrentVersion\Policies\TextInput
+Desativar reconhecimento de voz online
+Software\Policies\Microsoft\InputPersonalization
+Desativar busca web no Iniciar
+Software\Policies\Microsoft\Windows\Windows Search
+Desativar localiza
+o do tempo e localiza
+Software\Policies\Microsoft\Windows\LocationAndSensors
+Desativar pedidos de feedback
+Software\Policies\Microsoft\Windows Defender\Spynet
+Desativar hist
+Software\Microsoft\Windows\CurrentVersion\SearchSettings
+Desativar localiza
+Software\Policies\Microsoft\Windows\DeliveryOptimization
+DODownloadMode
+Ativar o Sensor de Armazenamento
+o. O Windows usa as regras existentes para tempor
+rios, Lixeira e Downloads. Revise essas regras antes de ativar.
+Software\Policies\Microsoft\Windows\StorageSense
+veis em segundo plano. O efeito depende do processador e do modo de energia. Reinicie para aplicar.
+Desativar SysMain (Superfetch)
+-carregamento de aplicativos. Alguns programas podem demorar mais para abrir.
+Desativar Registro Remoto
+Impede a administra
+Desativar Windows Search
+Desativa o servi
+Desativar WAP Push Routing
+o com o gerenciamento corporativo.
+Reduzir atraso dos aplicativos de inicializa
+Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize
+Desativar contadores de desempenho
+Software\Microsoft\Windows NT\CurrentVersion\Perflib
+Desativar compress
+Adiciona o comando ao menu dos aplicativos na barra de tarefas nas vers
+Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings
+Exibe as barras de rolagem nos aplicativos que seguem a prefer
+Software\Microsoft\Windows\CurrentVersion\Policies\Explorer
+es do OSUK continuam ativas.
+Evitar cache de miniaturas na rede
+Software\Policies\Microsoft\Windows\Explorer
+Desativar sugest
+Software\OsukTune\PolicyBackups\Compression
+Software\OsukTune\PolicyBackups\
+Global\OsukTune38_
+Aplicativos instalados
+Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager
+Desativa dicas promocionais sobre o fundo da tela de bloqueio.
+Software\Policies\Microsoft\Edge
+rico de atividades, pesquisa e localiza
+Comportamento dos aplicativos ao iniciar o Windows.
+-carregamento e administra
+ recursos ativos
+Microsoft.Update.Session
+CreateUpdateSearcher
+Updates
+UpdateID
+winget.exe
+WinGet indispon
+rio. Verifique o Instalador de Aplicativo do Windows.
+O WinGet demorou a responder.
+WinGet 0x
+O WinGet n
+Formato de lista do WinGet desconhecido.
+Atualizando pelo WinGet
+IsInstalled=0 and UpdateID='
+Revise a licen
+es do Windows Update.
+Microsoft.Update.UpdateColl
+CreateUpdateDownloader
+Baixando pelo Windows Update
+Download
+GetUpdateResult
+o concluiu o download.
+CreateUpdateInstaller
+Windows Update 0x
+Consultando o Windows Update e o WinGet
+WinGet
+a os principais servidores DNS p
+o e cache em um s
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecureBoot\State
+Secure Boot desativado
+Secure Boot ativado
+Entrar no servidor OSUK no Discord
+Entrar no Discord
+CacheProfiles
+Arquivos tempor
+Arquivos antigos da pasta tempor
+Tempor
+Arquivos tempor
+CachePath
+Cache de 
+Revisar o cache local de 
+Cache de miniaturas
+thumbcache_*.db
+Cache de desenvolvimento
+npm-cache\_cacache
+pip\Cache\http-v2
+Cache de pacotes baixados por npm e pip.
+Cache de launchers de jogos
+Cache do Windows Update
+SoftwareDistribution\Download
+Caches do sistema
+D3DSCache
+Microsoft\Windows\INetCache\IE
+do tempor
+Tempor
+ServiceProfiles\LocalService\AppData\Local\Temp
+ServiceProfiles\NetworkService\AppData\Local\Temp
+Arquivos tempor
+Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders
+Downloads
+Escolha os arquivos da pasta Downloads individualmente antes de limpar.
+Limpar cache dos apps
+Limpar cache
+Nenhum download eleg
+Escolha os downloads que deseja excluir
+Limpar cache de rede
+Restaurar DNS autom
+Analisar DNS
+Limpar cache ao aplicar DNS
+Sobre o benchmark DNS
+Escolher DNS mais r
+/flushdns
+Cache DNS limpo.
+Nenhum adaptador ativo.
+ApplyDns
+epicgameslauncher
+epicgames
+Software\OsukTune\AppStartBackups
+Software\Microsoft\Windows\CurrentVersion\Uninstall
+Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall
+Desativar inicializa
+ desativada ou 
+tica desativada.
+Cache de apps
+Cache de shaders da GPU
+Cache dos navegadores
+Seus aplicativos
+CacheFiles
+prio OsukTune e mede a diferen
+ria residente do OsukTune
+ PROCESSO(S)
+DNS EM USO
+Pronto para comparar os servidores DNS
+Medindo servidores DNS 
+DNS  
+Benchmark DNS
+ o servidor que cada DNS indica
+O tempo medido 
+ o servidor indicado por cada DNS. A ordem mostra as respostas mais r
+O DNS mais r
+o de DNS
+DiscordBanner.jpg
+DiscordMark.png
+vidas no nosso Discord.
+Abra o convite e entre no servidor da OSUK.
+O convite abre no navegador ou no app do Discord.
+CACHE DOS APPS
+SEUS APLICATIVOS
+Cache dos aplicativos
+o ocupado pelos arquivos tempor
+Analisando o cache local
+ em cache  
+SELECT * FROM Win32_NetworkAdapterConfiguration WHERE IPEnabled=TRUE
+Ver as licen
+Ativar c
+Abrir minha licen
+Suporte no Discord
+o tem limite de tempo.
+Licen
+cia ativa neste PC.
+Input Lag, Game Boost e personaliza
+Pagamento 
+https://osuk-tune.vercel.app/
+planos.html?lang=pt
+conta.html?lang=pt
+https://osuk-tune.vercel.app/checkout.html?lang=pt
+https://osuk-tune.vercel.app/conta.html?lang=pt
+https://osuk-tune.vercel.app/api/price
+Novidades do OsukTune
+ o novo DNS para localizar sites neste adaptador.
+Alterar DNS
+O OSUK vai recuperar o valor que guardou antes de aplicar este ajuste.
+Desativar in
+ ao valor registrado pelo OSUK.
+OsukTune 
+Minha conta e Pro
+Abra seu perfil para ver os planos. Ap
+s o Pix, copie o c
+digo no site e clique em Ativar c
+OsukProPublicKey
+OSUK-TUNE:PRO:1:
+A ativa
+OsukTune Pro
+s o Pix, copie o c
+digo em Minha conta e cole aqui.
+digo da licen
+Ativar licen
+pro.license
+digo da licen
+lido. Copie a licen
+a completa em Minha conta.
+vel salvar a licen
+o permitiu salvar a licen
+Visualize teclas e cliques em tempo real.
+Consulte drivers oferecidos pelo Windows Update.
+es de programas pelo WinGet.
+ tem uma licen
+a? Ative seu c
+RIA EM APLICATIVOS SUGERIDOS
+Estimativa pelo conjunto de trabalho dos aplicativos sugeridos.
+Veja o que pode ser fechado agora ou desativado na pr
+ desativados
+Aplicativos em execu
+Discord
+process:
+Desativados na inicializa
+Desativar
+Desativar na inicializa
+Marque os itens que deseja alterar. Salve o trabalho aberto antes de fechar um aplicativo.
+ Ativa
+ Desativada
+Desativadas  
+Processos  
+Nenhum aplicativo corresponde ao filtro.
+Analisando processos
+ aplicativos  
+ processos
+ processo
+ foi desativada.
+EpicGamesLauncher
+Software\OsukTune\InputSettings
+Software\OsukTune\PowerIndexBackups
+Software\Policies\Microsoft\Windows\
+Software\OsukTune\PolicyBackups\
+Software\Microsoft\Windows\CurrentVersion\Run
+Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run
+Software\OsukTune\AppStartBackups
+https://osuk-tune.vercel.app/
+OsukDisplay31.dll
+OsukDisplay31.dll
+OsukDisplay31,
+OsukTune beta 1.02
+OSUK TUNE
+Desempenho e recursos do computador em tempo real.
+Game Boost
+Processos
+Caches
+Minha conta
+Central de atividade
+OsukTune   /   Edi
+Software\Microsoft\GameBar
+AutoGameModeEnabled
+desativado.
+ativado.
+SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall
+SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall
+Atividade 
+Perfil OSUK
+Nenhuma atividade nesta sess
+   OsukTune Desktop
+Licen
+  Minha conta
+OSUK  /  TUNE
+OsukTune   /   vers
+Filtrar aplicativos
+Pesquisar aplicativos instalados
+Nenhum aplicativo dispon
+O licenciamento online ainda n
+Consultar planos
+Sem adaptador de rede ativo.
+Provedor DNS
+Medir tempo de consulta DNS
+Limpar cache DNS ap
+Aplicar DNS ao adaptador selecionado
+Restaurar DNS autom
+DNS atual: 
+Novo DNS IPv4: 
+SELECT * FROM Win32_NetworkAdapterConfiguration WHERE IPEnabled=TRUE
+SetDNSServerSearchOrder
+DNSServerSearchOrder
+es de administrador.
+DNS atualizado em 
+DNS salvo. Reinicializa
+/flushdns
+Inspecionar pastas vazias dos tempor
+Segundo plano desativado
+Aplicativos instalados
+OSUK / TUNE
+Atividade
+es e atividade
+Fechar OsukTune
+Planos OSUK   
+Abrir planos do OSUK
+ MB liberados no OSUK
+Diagnostico-OSUK-
+Aplicativos (*.exe)|*.exe
+Software\Policies\Google\Chrome
+Software\Policies\Microsoft\Edge
+Win32_BIOS
+Win32_BaseBoard
+Win32_Processor
+Win32_VideoController
+Tempor
+ms-settings:windowsupdate
+ms-settings:windowsupdate-history
+ms-settings:windowsupdate-optionalupdates
+https://osuk-tune.vercel.app/planos.html?lang=pt
+o ativos.
+https://discord.gg/sg2b7gfcVM
+Pasta tempor
+OsukTune
+Desativar identificador de publicidade
+Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo
+Software\Microsoft\Windows\CurrentVersion\Privacy
+Ativar Modo de Jogo
+Desativar grava
+Software\Microsoft\Windows\CurrentVersion\GameDVR
+Software\Microsoft\Windows\CurrentVersion\Themes\Personalize
+Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+L:Google\Chrome\User Data\Default\Cache\Cache_Data
+L:Microsoft\Edge\User Data\Default\Cache\Cache_Data
+R:Opera Software\Opera GX Stable\Cache\Cache_Data
+Discord
+R:discord\Cache\Cache_Data
+L:Spotify\Browser\Cache\Cache_Data
+L:Steam\htmlcache\Cache\Cache_Data
+Epic Games Launcher
+L:EpicGamesLauncher\Saved\webcache\Cache\Cache_Data
+L:Electronic Arts\EA Desktop\CEF\Cache\Cache_Data
+L:Ubisoft Game Launcher\cache\http2
+R:WhatsApp\Cache\Cache_Data
+R:Claude\Cache\Cache_Data
+L:NVIDIA\DXCache
+OpenDNS
+OpenDNS Family
+OsukTune 
+prio OSUK
+Revisar tempor
+Comparar servidores DNS
+ncia dos servidores DNS.
+Revise os aplicativos opcionais.
+Revise os aplicativos da inicializa
+Veja o consumo por processo.
+Ajustes de jogos ativos
+Ajustes de privacidade ativos
+Cinco aplicativos opcionais verificados no perfil do usu
+Entradas Run ativas: 5 pontos descontados por entrada
+Carga do processador
+HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\CentralProcessor\0
+ProcessorNameString
+ MB em tempor
+Nenhum tempor
+Software\OsukTune\Backups\
+HKEY_CURRENT_USER\
+es e tempor
+Modo de Jogo ativado. 
+ tempor
+   ativado
+Tempor
+Gerenciar aplicativos de inicializa
+O Windows recusou a limpeza do cache DNS.
+Cache DNS limpo.
+Nenhum arquivo de cache acess
+Excluir estes arquivos de cache?
+Menor tempo de resposta   
+thumbcache_
+https://osuk-tune.ochrenook.chatgpt.site/#planos
+https://discord.gg/X3Ap3CNPxs
+OsukTune para Windows
+OsukTune
+OsukTune beta 1.02
+OsukTune beta 1.02

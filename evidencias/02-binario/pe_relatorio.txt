@@ -1,0 +1,10 @@
+PE32 GUI i386, CLR dir: 0x2008 0x48
+EntryPoint: 0x20660e ImageBase: 0x400000
+
+SECOES
+.text vsize 0x204614 raw 0x204800 chars 0x60000020 entropy 6.734
+.rsrc vsize 0xe9b0 raw 0xea00 chars 0x40000040 entropy 7.915
+.reloc vsize 0xc raw 0x200 chars 0x42000040 entropy 0.102
+
+IMPORTS
+mscoree.dll ['_CorExeMain']

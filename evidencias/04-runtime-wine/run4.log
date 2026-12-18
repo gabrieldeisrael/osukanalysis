@@ -1,0 +1,173 @@
+0080:fixme:seh:WerSetFlags (2) stub
+0080:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+0094:fixme:process:SetProcessShutdownParameters (00000380, 00000000): partial stub.
+0094:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 00006FFFFB0525B7, 28) stub
+0094:fixme:ver:GetCurrentPackageId (00007FFFFEEFEB50 0000000000000000): stub
+00cc:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+00cc:fixme:seh:WerSetFlags (2) stub
+00cc:fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
+00d8:fixme:process:SetProcessShutdownParameters (00000380, 00000000): partial stub.
+00d8:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 79613241, 28) stub
+00d8:fixme:ver:GetCurrentPackageId (012DECCC 00000000): stub
+0154:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 00006FFFFB0525B7, 28) stub
+0154:fixme:ver:GetCurrentPackageId (000000000011F2F0 0000000000000000): stub
+0154:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 00006FFFFA6DCDE4, 28) stub
+0154:fixme:ver:GetCurrentPackageId (000000000011F3A0 0000000000000000): stub
+0154:fixme:heap:GetNumaHighestNodeNumber semi-stub: 000000000011FAE8
+0154:fixme:seh:WerRegisterRuntimeExceptionModule (L"C:\\windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscordacwks.dll", 00006FFFF9EE0000) stub
+0154:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+015c:err:ole:CoGetContextToken apartment not initialised
+0154:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 00006FFFFC6FAEF1, 28) stub
+0154:fixme:nls:get_dummy_preferred_ui_language (0x8 0x416 00000000001113B4 0000000000000000 00000000001113B0) returning a dummy value (current locale)
+0154:fixme:nls:get_dummy_preferred_ui_language (0x8 0x416 00000000001113B4 0000000000A4DA90 00000000001113B0) returning a dummy value (current locale)
+0154:fixme:amsi:AmsiInitialize L"DotNet", 0000000000111C18
+0154:fixme:amsi:AmsiScanBuffer 00000000DEADBEEF, 0000000010D81A50, 2002432, (null), 0000000000000000, 0000000000111C10
+0154:fixme:ntdll:NtQuerySystemInformation (0x000000ce,0x11d770,0x00000008,(nil)) stub
+0154:fixme:bcrypt:BCryptGetFipsAlgorithmMode 000000000011D510 - semi-stub
+0154:fixme:gdiplus:GdipGetFamilyName No support for handling of multiple languages!
+0154:fixme:font:find_matching_face Untranslated charset 255
+0154:fixme:font:get_nearest_charset returning DEFAULT_CHARSET face->fs.fsCsb[0] = 00000000 file = L"\\??\\Z:\\usr\\share\\fonts\\truetype\\noto\\NotoKufiArabic-Regular.ttf"
+0154:fixme:font:find_matching_face Untranslated charset 255
+0154:fixme:font:get_nearest_charset returning DEFAULT_CHARSET face->fs.fsCsb[0] = 00000000 file = L"\\??\\Z:\\usr\\share\\fonts\\truetype\\noto\\NotoKufiArabic-Black.ttf"
+0154:fixme:font:find_matching_face Untranslated charset 255
+0154:fixme:font:get_nearest_charset returning DEFAULT_CHARSET face->fs.fsCsb[0] = 00000000 file = L"\\??\\Z:\\usr\\share\\fonts\\truetype\\noto\\NotoKufiArabic-ExtraBold.ttf"
+0154:fixme:font:find_matching_face Untranslated charset 255
+0154:fixme:font:get_nearest_charset returning DEFAULT_CHARSET face->fs.fsCsb[0] = 00000000 file = L"\\??\\Z:\\usr\\share\\fonts\\truetype\\noto\\NotoKufiArabic-ExtraLight.ttf"
+0154:fixme:font:find_matching_face Untranslated charset 255
+0154:fixme:font:get_nearest_charset returning DEFAULT_CHARSET face->fs.fsCsb[0] = 00000000 file = L"\\??\\Z:\\usr\\share\\fonts\\truetype\\noto\\NotoKufiArabic-Light.ttf"
+0154:fixme:font:find_matching_face Untranslated charset 255
+0154:fixme:font:get_nearest_charset returning DEFAULT_CHARSET face->fs.fsCsb[0] = 00000000 file = L"\\??\\Z:\\usr\\share\\fonts\\truetype\\noto\\NotoKufiArabic-Medium.ttf"
+0154:fixme:font:find_matching_face Untranslated charset 255
+0154:fixme:font:get_nearest_charset returning DEFAULT_CHARSET face->fs.fsCsb[0] = 00000000 file = L"\\??\\Z:\\usr\\share\\fonts\\truetype\\noto\\NotoKufiArabic-SemiBold.ttf"
+0154:fixme:font:find_matching_face Untranslated charset 255
+0154:fixme:font:get_nearest_charset returning DEFAULT_CHARSET face->fs.fsCsb[0] = 00000000 file = L"\\??\\Z:\\usr\\share\\fonts\\truetype\\noto\\NotoKufiArabic-Thin.ttf"
+0154:fixme:olepicture:OLEPictureImpl_QueryInterface () : asking for unsupported interface {c3fcc19e-a970-11d2-8b5a-00a0c9b7c9c4}
+0154:fixme:olepicture:OLEPictureImpl_QueryInterface () : asking for unsupported interface {b196b283-bab4-101a-b69c-00aa00341d07}
+0154:fixme:olepicture:OLEPictureImpl_QueryInterface () : asking for unsupported interface {af86e2e0-b12d-4c6a-9c5a-d7aa65101e90}
+0154:fixme:olepicture:OLEPictureImpl_QueryInterface () : asking for unsupported interface {ecc8691b-c1db-4dc0-855e-65f6c551af49}
+0154:fixme:olepicture:OLEPictureImpl_QueryInterface () : asking for unsupported interface {94ea2b94-e9cc-49e0-c0ff-ee64ca8f5b90}
+0154:fixme:olepicture:OLEPictureImpl_QueryInterface () : asking for unsupported interface {00000003-0000-0000-c000-000000000046}
+0154:fixme:olepicture:OLEPictureImpl_QueryInterface () : asking for unsupported interface {00000144-0000-0000-c000-000000000046}
+0154:fixme:nls:LCMapStringEx unsupported lparam a14c20
+0154:fixme:combase:RoGetActivationFactory (L"Windows.Foundation.Diagnostics.AsyncCausalityTracer", {50850b26-267e-451b-a890-ab6a370245ee}, 000000000011D8D8): semi-stub
+0154:err:combase:RoGetActivationFactory Failed to find library for L"Windows.Foundation.Diagnostics.AsyncCausalityTracer"
+0154:fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 0000000000E07250, 40) stub
+0164:fixme:sync:SetWaitableTimerEx (00000000000001C0, 000000001B0AFE30, 500, 0000000000000000, 0000000000000000, 0000000000000000, 50) semi-stub
+0168:fixme:virtual:NtFlushProcessWriteBuffers stub
+0160:fixme:ole:thread_context_info_QueryInterface interface not implemented {51372ae0-cae7-11cf-be81-00aa00a2fa25}
+0160:fixme:wmiutils:wmiutils_cf_QueryInterface interface {b196b28f-bab4-101a-b69c-00aa00341d07} not implemented
+0160:fixme:wmiutils:path_QueryInterface interface {c3fcc19e-a970-11d2-8b5a-00a0c9b7c9c4} not implemented
+0160:fixme:wmiutils:path_QueryInterface interface {af86e2e0-b12d-4c6a-9c5a-d7aa65101e90} not implemented
+0160:fixme:wmiutils:path_QueryInterface interface {ecc8691b-c1db-4dc0-855e-65f6c551af49} not implemented
+0160:fixme:wmiutils:path_QueryInterface interface {94ea2b94-e9cc-49e0-c0ff-ee64ca8f5b90} not implemented
+0160:fixme:wmiutils:path_QueryInterface interface {00000003-0000-0000-c000-000000000046} not implemented
+0160:fixme:wmiutils:path_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0160:fixme:ole:thread_context_info_QueryInterface interface not implemented {51372ae0-cae7-11cf-be81-00aa00a2fa25}
+0160:fixme:wbemprox:wbemprox_cf_QueryInterface interface {b196b28f-bab4-101a-b69c-00aa00341d07} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {c3fcc19e-a970-11d2-8b5a-00a0c9b7c9c4} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {af86e2e0-b12d-4c6a-9c5a-d7aa65101e90} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {ecc8691b-c1db-4dc0-855e-65f6c551af49} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {94ea2b94-e9cc-49e0-c0ff-ee64ca8f5b90} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {00000003-0000-0000-c000-000000000046} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0160:fixme:wbemprox:wbem_locator_ConnectServer authentication not supported
+0160:fixme:wbemprox:wbem_locator_ConnectServer specific locale not supported
+0160:fixme:wbemprox:wbem_locator_ConnectServer unsupported flags
+0160:fixme:wbemprox:client_security_QueryBlanket semi-stub.
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:client_security_SetBlanket 00006FFFF9231680, 000000001A9669F0, 0, 0, L"<COLE_DEFAULT_PRINCIPAL>", 1, 3, 0000000000000000, 0x20
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:wbem_services_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0160:fixme:wbemprox:client_security_QueryBlanket semi-stub.
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:client_security_SetBlanket 00006FFFF9231680, 000000001A9F7690, 0, 0, L"<COLE_DEFAULT_PRINCIPAL>", 1, 3, 0000000000000000, 0x20
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:enum_class_object_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0154:fixme:dwmapi:DwmSetWindowAttribute (000000000001006C, 14, 000000000011DFA0, 4) stub
+0160:fixme:wbemprox:client_security_QueryBlanket semi-stub.
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:client_security_SetBlanket 00006FFFF9231680, 000000001A9F76F0, 0, 0, L"<COLE_DEFAULT_PRINCIPAL>", 1, 3, 0000000000000000, 0x20
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:enum_class_object_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {c3fcc19e-a970-11d2-8b5a-00a0c9b7c9c4} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {b196b283-bab4-101a-b69c-00aa00341d07} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {af86e2e0-b12d-4c6a-9c5a-d7aa65101e90} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {ecc8691b-c1db-4dc0-855e-65f6c551af49} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {94ea2b94-e9cc-49e0-c0ff-ee64ca8f5b90} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {00000003-0000-0000-c000-000000000046} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0160:fixme:ole:thread_context_info_QueryInterface interface not implemented {51372ae0-cae7-11cf-be81-00aa00a2fa25}
+0160:fixme:wbemprox:wbemprox_cf_QueryInterface interface {b196b28f-bab4-101a-b69c-00aa00341d07} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {c3fcc19e-a970-11d2-8b5a-00a0c9b7c9c4} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {af86e2e0-b12d-4c6a-9c5a-d7aa65101e90} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {ecc8691b-c1db-4dc0-855e-65f6c551af49} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {94ea2b94-e9cc-49e0-c0ff-ee64ca8f5b90} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {00000003-0000-0000-c000-000000000046} not implemented
+0160:fixme:wbemprox:wbem_locator_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0160:fixme:wbemprox:wbem_locator_ConnectServer authentication not supported
+0160:fixme:wbemprox:wbem_locator_ConnectServer specific locale not supported
+0160:fixme:wbemprox:wbem_locator_ConnectServer unsupported flags
+0160:fixme:wbemprox:client_security_QueryBlanket semi-stub.
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:client_security_SetBlanket 00006FFFF9231680, 000000001A966B70, 0, 0, L"<COLE_DEFAULT_PRINCIPAL>", 1, 3, 0000000000000000, 0x20
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:wbem_services_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0154:fixme:gdiplus:GdipCreateHalftonePalette stub
+0154:fixme:gdiplus:brush_fill_pixels path gradient blend not implemented
+0160:fixme:wbemprox:client_security_QueryBlanket semi-stub.
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:client_security_SetBlanket 00006FFFF9231680, 00000000001435B0, 0, 0, L"<COLE_DEFAULT_PRINCIPAL>", 1, 3, 0000000000000000, 0x20
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:enum_class_object_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0160:fixme:wbemprox:client_security_QueryBlanket semi-stub.
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:client_security_SetBlanket 00006FFFF9231680, 0000000000143610, 0, 0, L"<COLE_DEFAULT_PRINCIPAL>", 1, 3, 0000000000000000, 0x20
+0160:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0160:fixme:wbemprox:enum_class_object_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {c3fcc19e-a970-11d2-8b5a-00a0c9b7c9c4} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {b196b283-bab4-101a-b69c-00aa00341d07} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {af86e2e0-b12d-4c6a-9c5a-d7aa65101e90} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {ecc8691b-c1db-4dc0-855e-65f6c551af49} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {94ea2b94-e9cc-49e0-c0ff-ee64ca8f5b90} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {00000003-0000-0000-c000-000000000046} not implemented
+0160:fixme:wbemprox:class_object_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0154:fixme:ole:thread_context_callback_ContextCallback 000000001A9443D8, 00006FFFFA432B80, 000000000011E640, {d7174f82-36b8-4aa8-800a-e963ab2dfab9}, 2, 0000000000000000
+0154:fixme:ole:thread_context_callback_ContextCallback 000000001A9443D8, 00006FFFFA432B80, 000000000011E640, {d7174f82-36b8-4aa8-800a-e963ab2dfab9}, 2, 0000000000000000
+0154:fixme:ole:thread_context_callback_ContextCallback 000000001A9443D8, 00006FFFFA432B80, 000000000011E640, {d7174f82-36b8-4aa8-800a-e963ab2dfab9}, 2, 0000000000000000
+0188:fixme:wbemprox:wbemprox_cf_QueryInterface interface {b196b28f-bab4-101a-b69c-00aa00341d07} not implemented
+0188:fixme:wbemprox:wbem_locator_QueryInterface interface {c3fcc19e-a970-11d2-8b5a-00a0c9b7c9c4} not implemented
+0188:fixme:wbemprox:wbem_locator_QueryInterface interface {af86e2e0-b12d-4c6a-9c5a-d7aa65101e90} not implemented
+0188:fixme:wbemprox:wbem_locator_QueryInterface interface {ecc8691b-c1db-4dc0-855e-65f6c551af49} not implemented
+0188:fixme:wbemprox:wbem_locator_QueryInterface interface {94ea2b94-e9cc-49e0-c0ff-ee64ca8f5b90} not implemented
+0188:fixme:wbemprox:wbem_locator_QueryInterface interface {00000003-0000-0000-c000-000000000046} not implemented
+0188:fixme:wbemprox:wbem_locator_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0188:fixme:ole:thread_context_callback_ContextCallback 000000001A9443D8, 00006FFFFA432B80, 000000001C9CEA60, {d7174f82-36b8-4aa8-800a-e963ab2dfab9}, 2, 0000000000000000
+0188:fixme:ole:thread_context_callback_ContextCallback 000000001A9443D8, 00006FFFFA432B80, 000000001C9CEA60, {d7174f82-36b8-4aa8-800a-e963ab2dfab9}, 2, 0000000000000000
+0188:fixme:ole:thread_context_callback_ContextCallback 000000001A9443D8, 00006FFFFA432B80, 000000001C9CEA60, {d7174f82-36b8-4aa8-800a-e963ab2dfab9}, 2, 0000000000000000
+0188:fixme:wbemprox:wbem_locator_ConnectServer authentication not supported
+0188:fixme:wbemprox:wbem_locator_ConnectServer specific locale not supported
+0188:fixme:wbemprox:wbem_locator_ConnectServer unsupported flags
+0188:fixme:wbemprox:client_security_QueryBlanket semi-stub.
+0188:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0188:fixme:wbemprox:client_security_SetBlanket 00006FFFF9231680, 000000001B686170, 0, 0, L"<COLE_DEFAULT_PRINCIPAL>", 1, 3, 0000000000000000, 0x20
+0188:fixme:wbemprox:client_security_Release 00006FFFF9231680
+0188:fixme:wbemprox:wbem_services_QueryInterface interface {00000144-0000-0000-c000-000000000046} not implemented
+0154:fixme:ole:thread_context_callback_ContextCallback 000000001B688ED8, 00006FFFFA432B80, 000000000011E540, {d7174f82-36b8-4aa8-800a-e963ab2dfab9}, 2, 0000000000000000
+0094:fixme:service:QueryServiceConfig2W Level 6 not implemented
+0094:fixme:service:QueryServiceConfig2W Level 6 not implemented
+0094:fixme:service:QueryServiceConfig2W Level 6 not implemented
+0094:fixme:service:QueryServiceConfig2W Level 6 not implemented
+0094:fixme:service:QueryServiceConfig2W Level 6 not implemented
+00d8:fixme:service:QueryServiceConfig2W Level 6 not implemented
+00d8:fixme:service:QueryServiceConfig2W Level 6 not implemented
+00d8:fixme:service:QueryServiceConfig2W Level 6 not implemented
+00d8:fixme:service:QueryServiceConfig2W Level 6 not implemented
+00d8:fixme:service:QueryServiceConfig2W Level 6 not implemented
+0154:err:sync:RtlpWaitForCriticalSection section 00006FFFF9231490 "dlls/wbemprox/builtin.c: table.cs" wait timed out in thread 0154, blocked by 0160, retrying (60 sec)
+0184:fixme:thread:NtQueryInformationThread ThreadIsIoPending info class not supported yet
+0174:fixme:thread:NtQueryInformationThread ThreadIsIoPending info class not supported yet
+0160:fixme:thread:NtQueryInformationThread ThreadIsIoPending info class not supported yet
+0170:fixme:thread:NtQueryInformationThread ThreadIsIoPending info class not supported yet
+0168:fixme:thread:NtQueryInformationThread ThreadIsIoPending info class not supported yet
+0154:err:sync:RtlpWaitForCriticalSection section 00006FFFF9231490 "dlls/wbemprox/builtin.c: table.cs" wait timed out in thread 0154, blocked by 0160, retrying (60 sec)
+0154:err:sync:RtlpWaitForCriticalSection section 00006FFFF9231490 "dlls/wbemprox/builtin.c: table.cs" wait timed out in thread 0154, blocked by 0160, retrying (60 sec)

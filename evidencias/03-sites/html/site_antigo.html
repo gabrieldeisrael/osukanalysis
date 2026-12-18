@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a080d">
+<meta name="description" content="Conheça o Osuk Tune, app de otimização de PC para jogos.">
+<title>Osuk Tune — Otimização para jogos</title>
+<style>
+:root{color-scheme:dark;--bg:#09080c;--surface:#100d16;--line:#2a2335;--text:#fbf8ff;--muted:#b9afc7;--accent:#c09aff;--button:#b88bff;--mono:Consolas,monospace;--body:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body)}
+p,h1,h2,h3,figure,dl{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1140px,calc(100% - 64px));margin-inline:auto}
+.top{position:sticky;top:0;z-index:4;background:#0b0911ee;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.top .wrap{min-height:67px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:19px;font-weight:750;width:max-content;white-space:nowrap;letter-spacing:-.04em}
+.brand-symbol{width:23px;height:23px;display:inline-block;background:var(--accent);clip-path:polygon(11% 5%,95% 5%,95% 32%,62% 32%,62% 95%,35% 95%,35% 32%,11% 32%)}
+.top nav{display:flex;flex-wrap:wrap;justify-content:center;gap:19px;color:var(--muted);font-size:13px;font-weight:600}
+.top a:hover,footer a:hover{color:var(--accent)}
+.top .button{justify-self:end}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:49px;padding:0 18px;border:1px solid transparent;border-radius:8px;font-weight:700;font-size:14px;transition:background .2s,border-color .2s,color .2s}
+.button.primary{background:var(--button);color:#140a23}
+.button.primary:hover{background:#d1b4ff;color:#140a23}
+.button.secondary{background:#211832;color:var(--text);border-color:#3f3057}
+.button.secondary:hover{background:#2d2044}
+.button.small{min-height:37px;padding-inline:13px;font-size:13px}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:83px 0 49px;text-align:center}
+.eyebrow{font:600 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:15px}
+h1,h2,h3{line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(45px,7.25vw,102px);letter-spacing:-.085em;font-weight:750}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-lead{max-width:51ch;margin:19px auto 0;color:var(--muted);line-height:1.55;font-size:16px}
+.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px 0 0}
+.hero-chart{width:min(100%,740px);margin:37px auto 0;text-align:left;border:1px solid #534073;border-radius:13px;background:#130d1fbb;box-shadow:0 22px 75px #0008;overflow:hidden}
+.chart-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 16px 4px}
+.chart-heading{font:600 12px var(--mono);color:var(--muted)}
+.switch{display:inline-flex;gap:3px;flex-wrap:wrap;padding:3px;background:#0d0a14;border:1px solid #2f2540;border-radius:7px}
+.choice{background:none;border:1px solid transparent;border-radius:4px;color:var(--muted);padding:5px 10px;cursor:pointer;font-size:12px}
+.choice:hover{border-color:#634688;color:var(--text)}
+.choice[aria-pressed=true]{background:#382451;border-color:#553c74;color:#f5eaff}
+canvas{display:block;width:100%;height:108px}
+.hero-chart canvas{height:117px}
+.hero-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:830px;margin:22px auto 25px}
+.hero-flow a{min-width:0;padding:11px 9px;border:1px solid #423052;border-radius:9px;background:#130d20b8;color:var(--text);font-weight:650;font-size:clamp(12px,2.05vw,24px);line-height:1.15;transition:background .2s,border-color .2s,transform .2s}
+.hero-flow a:hover{background:#302047;border-color:var(--accent);transform:translateY(-3px)}
+.hero-flow a strong{display:block;margin-bottom:6px;color:var(--accent);font:600 9px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.hero-flow a:nth-child(2){border-color:#7857a0;background:#302047;color:#ead9ff}
+.hero .hero-chart{margin-top:0}
+.hero-scroll{display:inline-flex;justify-content:center;align-items:center;gap:7px;margin-top:22px;color:var(--muted);font-size:12px}
+.hero-scroll:hover{color:var(--accent)}
+.hero-scroll span{color:var(--accent)}
+figcaption,.chart-footer{padding:3px 16px 10px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font:400 10px/1.45 var(--mono)}
+figcaption strong{color:var(--accent);font-weight:500}
+.section{padding-block:88px}
+.section-divider{position:relative;width:2px;height:45px;margin:-47px auto 22px;background:linear-gradient(transparent,#553675,transparent);overflow:hidden}
+.section-divider::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#d5b2ff,transparent);opacity:0}
+.section-divider.is-seen::after{animation:trace-down .95s ease-out both}
+@keyframes trace-down{0%{opacity:0;transform:translateY(-100%)}40%{opacity:1}100%{opacity:0;transform:translateY(100%)}}
+.comparison-row-title{display:flex;align-items:center;gap:8px}
+.comparison-row-title b{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:5px;background:#38254f;color:var(--accent);font:600 11px var(--mono)}
+#antes-depois .table-row:not(.table-head) p:last-child{color:#dfc8fe}
+.site-footer .wrap{align-items:start;padding-block:30px}
+.footer-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 30px}
+.footer-links div{display:grid;gap:4px}
+.footer-links strong{color:var(--text);font-size:12px}
+.footer-links a{width:fit-content}
+@media(max-width:640px){.hero-flow{gap:6px}.hero-flow a{padding:9px 4px}.section-divider{margin-top:-33px}.footer-links{width:100%;gap:12px}}
+@media(prefers-reduced-motion:reduce){.section-divider.is-seen::after{animation:none}.hero-flow a:hover{transform:none}}
+.section-head{text-align:center;max-width:650px;margin:0 auto 34px}
+h2{font-size:clamp(35px,5.3vw,63px);letter-spacing:-.065em}
+.section-head p:not(.eyebrow){color:var(--muted);margin-top:13px}
+.app{max-width:850px;margin:auto;border:1px solid #483861;border-radius:13px;background:#110d18;box-shadow:0 25px 75px #000a;overflow:hidden}
+.app-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#171120;color:var(--muted);font:500 11px var(--mono)}
+.app-top .brand{font-size:15px;color:var(--text);letter-spacing:-.04em;font-family:var(--body)}
+.app-top .brand-symbol{width:16px;height:16px}
+.app-layout{display:grid;grid-template-columns:148px minmax(0,1fr)}
+.app-nav{border-right:1px solid var(--line);padding:15px 12px;font-size:12px;color:var(--muted)}
+.app-nav strong{display:block;background:#2c1b43;color:var(--accent);padding:8px;border-radius:5px}
+.app-body{min-width:0;padding:20px}
+.app-body h3{font-size:23px;letter-spacing:-.045em;margin-bottom:13px}
+.app-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.metric{background:#1a1324;border:1px solid var(--line);border-radius:7px;cursor:pointer;text-align:left;padding:8px 10px;color:var(--muted);font:500 10px var(--mono)}
+.metric[aria-pressed=true],.metric:hover{border-color:#9564d3;background:#281a39}
+.metric strong{display:block;font:700 clamp(17px,3vw,24px) var(--body);color:var(--text)}
+.app-graph{background:#181020;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.app-graph h4{margin:8px 11px 0;font:500 10px var(--mono);color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{min-width:0;background:linear-gradient(170deg,#1d132a,#110e17 60%);border:1px solid var(--line);border-radius:11px;padding:24px}
+.card h3,.panel h3{font-size:21px;letter-spacing:-.035em;margin-bottom:9px}
+.card p,.panel p{color:var(--muted);font-size:14px}
+.game-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #50396e;border-radius:8px;color:var(--accent);margin-bottom:17px}
+.game-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.latency-circuit{display:block;width:62px;height:56px;margin:-29px auto 25px;fill:none;stroke:#ac76fa;stroke-width:1.5}
+.latency .section-head em{font-style:normal;color:var(--accent)}
+.latency-panel{max-width:850px;margin:auto;padding:29px;border:1px solid #493460;border-radius:16px;background:linear-gradient(155deg,#20162a,#110e18 66%);box-shadow:0 22px 70px #0008}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:0 0 24px;text-align:center}
+.stages li{min-width:0;color:var(--muted)}
+.stages li+li::before{content:"";position:absolute;top:24px;right:calc(50% + 29px);width:calc(100% - 58px);height:2px;background:#3b2c4b;transition:background .25s}
+.stages li.is-done::before,.stages li.is-active::before{background:var(--accent)}
+.stages li.is-active::before{transform-origin:left;animation:latency-link .44s ease-out both}
+@keyframes latency-link{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.stage-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 7px;border-radius:11px;border:1px solid #4b3a5d;background:#21182c;color:var(--muted);transition:background .25s,border-color .25s,box-shadow .25s}
+.stage-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.stages strong{display:block;font-size:13px}
+.stages li.is-done .stage-icon,.stages li.is-active .stage-icon{border-color:#a275e2;color:#e2c8ff;background:#39234f}
+.stages li.is-active .stage-icon{box-shadow:0 0 0 4px #ba8bff29,0 0 22px #a36bff44}
+.stages li.is-active .stage-icon svg{animation:latency-pulse .48s ease-out}
+@keyframes latency-pulse{50%{transform:scale(1.16)}}
+.stages li.is-active strong{color:#edddff}
+.latency-bars{display:grid;gap:12px;margin:0}
+.latency-reading{display:grid;grid-template-columns:1fr auto;gap:6px;color:var(--muted);font:600 12px/1.4 var(--mono)}
+.latency-reading dd{margin:0;color:var(--text)}
+.latency-reading:last-child dd{color:#d1adff}
+.latency-track{grid-column:1/-1;display:block;height:7px;border-radius:8px;background:#34273e;overflow:hidden}
+.latency-fill{display:block;height:100%;width:var(--bar);border-radius:inherit;background:#8565a8;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.latency-reading:last-child .latency-fill{background:linear-gradient(90deg,#8f50e5,#d0a6ff)}
+.latency-source{margin-top:13px;color:var(--muted);font-size:12px}
+.latency-source a{text-decoration:underline}
+.table{max-width:850px;margin:auto;border:1px solid var(--line);border-radius:11px;background:#120e19;overflow:hidden}
+.table-row{display:grid;grid-template-columns:.72fr 1fr 1fr;gap:13px;padding:13px 18px;font-size:14px}
+.table-row+.table-row{border-top:1px solid var(--line)}
+.table-row p{color:var(--muted)}
+.table-row strong{font-size:14px;line-height:1.4}
+.table-head{background:#211631;color:var(--accent);font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:13px;max-width:850px;margin:auto}
+.panel{min-width:0;border:1px solid var(--line);background:#140e1b;border-radius:11px;padding:25px}
+.panel ul{list-style:none;margin:14px 0 0;padding:0;color:var(--muted);font-size:14px}
+.panel li+li{margin-top:8px}
+.panel strong,.state{color:var(--accent)}
+.panel-feature{background:radial-gradient(ellipse at 98% 4%,#301c49,#130e1b 65%);border-color:#543a77}
+.community-panel{max-width:850px;margin:auto}
+.state{display:inline-flex;gap:6px;align-items:center;margin-top:18px;padding:6px 9px;border-radius:5px;background:#26183a;border:1px solid #4a3565;font:500 11px var(--mono)}
+.state::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.download-card{padding:44px 22px;margin:auto;max-width:750px;border-radius:14px;border:1px solid #583e7b;background:#181021;text-align:center}
+.download-card p:not(.eyebrow){color:var(--muted);margin:12px auto 0;max-width:48ch}
+.faq-list{max-width:790px;margin:auto}
+details{border:1px solid var(--line);border-radius:8px;background:#130e1b;padding:0 16px}
+details+details{margin-top:8px}
+summary{cursor:pointer;display:flex;list-style:none;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;font-weight:650}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:600 18px var(--mono);color:var(--accent)}
+details[open] summary::after{content:"−"}
+details p{padding:0 23px 15px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:26px;color:var(--muted);font-size:13px}
+footer .brand{color:var(--text)}
+footer nav{display:flex;flex-wrap:wrap;gap:14px}
+.app{transform:perspective(1250px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .35s ease,box-shadow .35s ease}
+.app.pointer-lit{box-shadow:0 28px 85px #7540b82b}
+.latency-control{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 auto 24px}
+.latency-control button{position:relative;cursor:pointer}
+.latency-control p{font-size:13px;color:var(--muted)}
+.latency-control svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
+.stages li{position:relative}
+.latency-control .button{min-height:39px}
+@media(max-width:640px){.latency-panel{padding:16px}.latency .stages{grid-template-columns:repeat(4,minmax(0,1fr))}.stage-icon{width:39px;height:39px}.stages li+li::before{top:19px;right:calc(50% + 22px);width:calc(100% - 44px)}.stages strong{font-size:11px}}
+.click-ripple{position:absolute;left:calc(50% - 14px);top:calc(50% - 14px);width:28px;height:28px;border:1px solid #d8b7ff;border-radius:50%;pointer-events:none;z-index:1}
+.benchmark-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.benchmark-card{display:flex;flex-direction:column;gap:14px;padding:19px}
+.benchmark-title{display:flex;align-items:center;gap:10px}
+.benchmark-icon{display:grid;place-items:center;flex:none;min-width:38px;height:38px;padding:0 5px;border-radius:8px;background:#33204d;color:#e2cbff;font:700 12px var(--mono)}
+.benchmark-icon img{display:block;width:28px;height:28px;object-fit:contain}
+.benchmark-title h3{font-size:18px;margin:3px 0 0}
+.benchmark-title small{display:block;color:var(--accent);font:600 9px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.benchmark-fields{display:grid;gap:9px}
+.benchmark-fields .benchmark-reading{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.benchmark-reading strong{color:var(--text)}
+.benchmark-reading:last-child strong{color:var(--accent)}
+.benchmark-fields meter{grid-column:1/-1;width:100%;height:7px;appearance:none;accent-color:var(--accent)}
+.benchmark-fields meter::-webkit-meter-bar{background:#30273a;border:0;border-radius:8px}
+.benchmark-fields meter::-webkit-meter-optimum-value{background:#856da3;border-radius:8px}
+.benchmark-fields .benchmark-reading:last-child meter::-webkit-meter-optimum-value{background:var(--accent)}
+.benchmark-card output{min-height:22px;color:var(--accent);font:600 11px/1.5 var(--mono)}
+.benchmark-card p{font-size:13px}
+.section-note{text-align:center;color:var(--muted);font-size:14px;margin:22px auto 0;max-width:65ch}
+.section-action{text-align:center;margin-top:18px}
+.details-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:19px;text-align:left}
+.details-grid article{padding:17px;border:1px solid var(--line);border-radius:8px;background:#110d18}
+.details-grid h3{font-size:16px;margin-bottom:7px}
+.details-grid p,.download-card .details-grid p:not(.eyebrow){margin:0;color:var(--muted);font-size:13px}
+@media(max-width:1020px){.benchmark-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.benchmark-grid,.details-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.app{transform:none}.stages li.is-active::before,.stages li.is-active .stage-icon svg{animation:none}}
+@media(max-width:910px){.wrap{width:calc(100% - 40px)}.top .wrap{grid-template-columns:1fr auto;gap:8px;padding:9px 0}.top nav{grid-column:1/-1;grid-row:2;justify-content:start;gap:3px 14px}.section{padding-block:65px}.hero{padding-top:59px}}
+@media(max-width:640px){.wrap{width:calc(100% - 30px)}.cols,.split{grid-template-columns:1fr}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.app-layout{grid-template-columns:1fr}.app-nav{display:none}.app-body{padding:12px}.card{padding:18px}.table-row{grid-template-columns:1fr 1fr;gap:6px 11px;padding:11px}.table-row>strong,.table-head>span:first-child{grid-column:1/-1}.hero-chart canvas{height:96px}.hero-chart{margin-top:27px}.section-head{margin-bottom:26px}.top nav{font-size:11px}.top .brand{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+/* Interactive lighting and scroll motion */
+.fx-cursor{position:fixed;top:0;left:0;width:96px;height:96px;translate:-50% -50%;pointer-events:none;z-index:5;border-radius:50%;background:radial-gradient(circle,#b790ff3d 0%,#ac72ff16 35%,transparent 69%);opacity:0;transition:opacity .23s ease;mix-blend-mode:screen}
+.fx-cursor.is-visible{opacity:1}
+.fx-cursor::after{content:"";position:absolute;inset:34px;border:1px solid #dcbaff91;border-radius:50%;opacity:0;scale:.6;transition:scale .22s,opacity .22s}
+.fx-cursor.is-interactive::after{opacity:1;scale:1}
+.fx-surface{position:relative;isolation:isolate;transition:border-color .28s,box-shadow .28s}
+.fx-surface::before,.fx-surface::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .32s}
+.fx-surface::before{z-index:-1;background:radial-gradient(circle 190px at var(--fx-x,50%) var(--fx-y,50%),#a56bf127,transparent)}
+.fx-surface::after{padding:1px;background:radial-gradient(circle 165px at var(--fx-x,50%) var(--fx-y,50%),#e0c3ff,#a264f25c 56%,transparent 90%);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.fx-surface.fx-lit::before,.fx-surface.fx-lit::after{opacity:1}
+.card.fx-lit,.panel.fx-lit,.download-card.fx-lit{box-shadow:0 13px 37px #9a55ed20}
+.app.fx-surface{transition:transform .35s ease,box-shadow .35s ease,border-color .28s}
+.card,.panel,.button{transition:translate .26s,background .23s,border-color .23s,box-shadow .23s,color .23s}
+.card.fx-lit:not(:focus-within),.panel.fx-lit:not(:focus-within){translate:0 -4px}
+.button{position:relative;isolation:isolate}
+.button:hover,.button:focus-visible{box-shadow:0 8px 25px #a970fd44}
+.button:active{translate:0 2px}
+.button>span[aria-hidden]:not(.fx-click,.click-ripple){display:inline-block;transition:translate .22s ease}
+.button.fx-aim>span[aria-hidden]:not(.fx-click,.click-ripple){translate:var(--arrow-x,0px) var(--arrow-y,0px)}
+.fx-click{position:absolute;width:15px;height:15px;left:var(--click-x,50%);top:var(--click-y,50%);translate:-50% -50%;pointer-events:none;border-radius:50%;border:1px solid #ead5ff;box-shadow:0 0 14px #d3aaff;z-index:2}
+.top nav a{position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.top nav a:hover::after,.top nav a:focus-visible::after{transform:scaleX(1)}
+.faq-list summary::after{transition:rotate .23s,color .23s}
+.faq-list details[open] summary::after{rotate:180deg;color:#e2c6ff}
+.fx-progress{display:none}
+@supports(animation-timeline:scroll()){
+  @media(prefers-reduced-motion:no-preference){
+    .fx-progress{display:block;position:fixed;top:0;left:0;right:0;height:2px;z-index:8;pointer-events:none;transform-origin:left;background:linear-gradient(90deg,#8040d4,#d4aaff);box-shadow:0 0 10px #c38afa;animation:fx-scroll linear both;animation-timeline:scroll(root block)}
+    @keyframes fx-scroll{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .fx-cursor,.fx-click,.fx-surface::before,.fx-surface::after{display:none}
+  .card.fx-lit,.panel.fx-lit,.button:active,.button.fx-aim>span[aria-hidden]{translate:none}
+}
+
+</style><link rel="stylesheet" href="site-polish.css?v=44">
+</head>
+<body>
+<script>if (!location.hash || location.hash === "#inicio") document.documentElement.classList.add("hero-intro");</script>
+<div class="fx-progress" aria-hidden="true"></div>
+<header class="top" id="inicio">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><i class="brand-symbol" aria-hidden="true"></i>Osuk Tune</a>
+    <nav aria-label="Navegação principal">
+      <a href="#jogos"><span>Em jogos</span></a><a href="#antes-depois"><span>Antes e depois</span></a><a href="#comparacao"><span>Comparação</span></a><a href="#sobre"><span>Sobre nós</span></a><a href="#planos"><span>Planos</span></a>
+    </nav>
+    <div class="top-actions"><details class="language"><summary aria-label="Idioma / Language"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="language-code"><span class="flag flag-br" aria-hidden="true"></span><span>PT</span></span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="language-options"><a data-set-language="pt-BR" href="./index.html" lang="pt-BR"><span class="flag flag-br" aria-hidden="true"></span>Português (Brasil)</a><a data-set-language="en" href="./english.html" lang="en"><span class="flag flag-gb" aria-hidden="true"></span>English</a><a data-set-language="es" href="./espanol.html" lang="es"><span class="flag flag-es" aria-hidden="true"></span>Español</a><a data-set-language="fr" href="./francais.html" lang="fr"><span class="flag flag-fr" aria-hidden="true"></span>Français</a><a data-set-language="de" href="./deutsch.html" lang="de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</a><a data-set-language="it" href="./italiano.html" lang="it"><span class="flag flag-it" aria-hidden="true"></span>Italiano</a></div></details><a class="button primary small top-account" href="/conta?lang=pt-BR" aria-label="Entrar"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v16h-5M3 12h12m-4-4 4 4-4 4"/></svg><span>Entrar</span></a></div>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="windows-pill">Seu Windows <strong>100%</strong></p>
+      <h1 id="hero-title" class="hero-benefits"><span class="hero-benefit"><small>↓ Menos</small><span>processos</span><span class="hero-counter" aria-hidden="true"><b data-count-from="156">92</b> processos</span></span><span class="hero-benefit"><small>↑ Mais</small><span>FPS</span><span class="hero-counter" aria-hidden="true"><b data-count-from="90">126</b> FPS</span></span><span class="hero-benefit"><small>↓ Menos</small><span>input lag</span><span class="hero-counter" aria-hidden="true"><b data-count-from="56">48</b> ms</span></span></h1>
+      <figure class="hero-chart">
+        <div class="chart-top"><span class="chart-heading">ESTABILIDADE DE FPS</span><div class="switch" role="group" aria-label="Cenário simulado"><button class="choice" data-mode="before" aria-pressed="false">Antes</button><button class="choice" data-mode="after" aria-pressed="true">Depois</button></div></div>
+        <canvas id="fps" role="img" aria-label="Simulação após ajustes com variação menor entre os quadros"></canvas>
+        <figcaption><span>Simulação</span><strong id="fps-status" aria-live="polite">Depois · quadro mais estável</strong></figcaption>
+      </figure>
+      <p class="hero-lead">O Osuk Tune ajuda a reduzir o que pesa no Windows durante a partida. Busque FPS mais estável e respostas mais rápidas com ajustes que você pode comparar.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#download"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span>Ver disponibilidade</span></a>
+        <a class="button secondary" href="#jogos"><span>Explorar desempenho</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a>
+      </div>
+      <ul class="hero-facts"><li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4 3 7 7 10 4-3 7-6 7-10V6l-7-3Zm-3 9 2 2 4-4"/></svg>Demonstração grátis, sem cartão</li><li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H4zM8 20h8m-4-4v4"/></svg>Windows 10 e 11</li><li><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/></svg>Foco em ajustes reversíveis</li></ul>
+      <a class="hero-cue" href="#painel"><span class="cue-mouse" aria-hidden="true"></span>Role para baixo</a>
+    </div>
+  </section>
+  <section class="section preview" id="painel" aria-labelledby="preview-title">
+    <div class="wrap" id="recursos">
+      <div class="section-head"><p class="eyebrow">Prévia do app</p><h2 id="preview-title">Veja a carga do seu PC.</h2><p>Explore CPU, memória e disco em um exemplo de como o Osuk Tune pode apresentar o desempenho do sistema.</p></div>
+      <figure class="app">
+        <div class="app-top"><span class="brand"><i class="brand-symbol" aria-hidden="true"></i>Osuk Tune</span><span>Interface conceitual</span></div>
+        <div class="app-layout">
+          <aside class="app-nav" aria-label="Seção do painel"><strong>Visão geral</strong></aside>
+          <div class="app-body">
+            <h3>Monitor do sistema</h3>
+            <div class="app-metrics" role="group" aria-label="Métrica do painel">
+              <button class="metric" data-metric="cpu" aria-pressed="true">CPU <strong>38%</strong></button>
+              <button class="metric" data-metric="ram" aria-pressed="false">Memória <strong>52%</strong></button>
+              <button class="metric" data-metric="disk" aria-pressed="false">Disco <strong>12%</strong></button>
+            </div>
+            <div class="app-graph"><h4 id="metric-label" aria-live="polite">Uso de CPU</h4><canvas id="telemetry" role="img" aria-label="Histórico ilustrativo de CPU"></canvas><div class="chart-footer"><span>−60s</span><span>Agora</span></div></div>
+          </div>
+        </div>
+        <figcaption><span>Simulação</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section" id="jogos" aria-labelledby="games-title">
+    <div class="wrap">
+      <div class="section-head games-intro">
+  <p class="eyebrow">Nos jogos · Simulação</p>
+  <h2 id="games-title"><strong>+9,8% de FPS</strong> <span class="games-title-muted">em média.<br>No mesmo PC.</span></h2>
+</div>
+      <div class="benchmark-grid" id="benchmark-grid"></div>
+    </div>
+  </section>
+  <section class="section latency" id="latencia" aria-labelledby="latency-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Input lag</p><h2 id="latency-title">O que acontece <em>depois do clique?</em></h2><p>O periférico envia o comando, o sistema processa e a GPU prepara a próxima imagem. Em jogos online, a rede também influencia a resposta.</p></div>
+      <div class="latency-panel">
+        <ol class="stages" aria-label="Etapas que influenciam a latência">
+          <li><span class="stage-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 5v5"/></svg></span><strong>Periférico</strong></li>
+          <li><span class="stage-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg></span><strong>Sistema</strong></li>
+          <li><span class="stage-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4m-2-13 5 3-5 3z"/></svg></span><strong>Vídeo</strong></li>
+          <li><span class="stage-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8a14 14 0 0 1 18 0m-15 3a9 9 0 0 1 12 0m-9 3a4.5 4.5 0 0 1 6 0m-3 3h.01"/></svg></span><strong>Rede</strong></li>
+        </ol>
+        <div class="latency-control">
+          <button id="simulate-click" class="button secondary" type="button">Simular clique <span aria-hidden="true">↗</span></button>
+          <p id="latency-status" role="status">Simulação</p>
+        </div>
+        <dl class="latency-bars" aria-label="Simulação de latência">
+          <div class="latency-reading"><dt>Antes dos ajustes</dt><dd>56 ms</dd><dd class="latency-track" aria-hidden="true"><span class="latency-fill" style="--bar:100%"></span></dd></div>
+          <div class="latency-reading"><dt>Depois dos ajustes</dt><dd id="latency-after">48 ms</dd><dd class="latency-track" aria-hidden="true"><span class="latency-fill" id="latency-after-bar" style="--bar:85.71%"></span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="antes-depois" aria-labelledby="before-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Antes e depois</p><h2 id="before-title">O mesmo jogo. Um teste justo.</h2><p>Repita o cenário com o mesmo preset gráfico para ver o efeito de cada ajuste no seu PC.</p></div>
+      <div class="table">
+        <div class="table-row table-head"><span>O que observar</span><span>Antes do Osuk Tune</span><span>Depois do Osuk Tune</span></div>
+        <div class="table-row"><strong class="comparison-row-title"><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg></b>Fluidez</strong><p>Registre as quedas de quadros em um trecho típico.</p><p>Repita o trecho para comparar a estabilidade.</p></div>
+        <div class="table-row"><strong class="comparison-row-title"><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v4H4zM4 11h16v4H4zM4 17h16v2H4z"/></svg></b>Segundo plano</strong><p>Identifique os programas que consomem mais recursos.</p><p>Confira quanto cada programa ainda consome.</p></div>
+        <div class="table-row"><strong class="comparison-row-title"><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 6 14h5l-1 7 8-11h-5l1-7Z"/></svg></b>Resposta</strong><p>Registre quando o jogo demora a responder.</p><p>Teste a mesma ação e compare a resposta.</p></div>
+        <div class="table-row"><strong class="comparison-row-title"><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0v5l2 3H4l2-3Zm4 11h4"/></svg></b>Interrupções</strong><p>Observe notificações que aparecem durante o jogo.</p><p>Repita a sessão com o modo de concentração configurado.</p></div>
+        <div class="table-row"><strong class="comparison-row-title"><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9m-5-7a8 8 0 1 0 10 0"/></svg></b>Energia</strong><p>Anote o modo de energia em uso durante a medição.</p><p>Compare sob as mesmas condições de alimentação e temperatura.</p></div>
+        <div class="table-row"><strong class="comparison-row-title"><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5m-5-5h11a4 4 0 0 1 4 4v2"/></svg></b>Reversão</strong><p>Registre os valores originais antes de alterar.</p><p>Restaure o ajuste se o teste mostrar uma piora.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="comparacao" aria-labelledby="comparison-title">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Comparativo</p><h2 id="comparison-title">Por que usar o <em>Osuk Tune</em>?</h2><p>Compare a proposta do Osuk Tune com o processo de ajustar o Windows manualmente.</p></div>
+    <div class="tune-table"><table aria-labelledby="comparison-title">
+      <thead><tr><th scope="col">Critério</th><th scope="col">Osuk Tune</th><th scope="col">Ajustes manuais</th></tr></thead>
+      <tbody><tr><th scope="row"><span aria-hidden="true">◎</span> Resultado</th><td><span aria-hidden="true">✓</span> Diagnóstico e ajustes no mesmo painel</td><td>Medições e ajustes em ferramentas separadas</td></tr>
+      <tr><th scope="row"><span aria-hidden="true">◴</span> Carga no jogo</th><td><span aria-hidden="true">✓</span> Monitore CPU, memória e disco</td><td>Confira o consumo no Gerenciador de Tarefas</td></tr>
+      <tr><th scope="row"><span aria-hidden="true">◇</span> O que muda</th><td><span aria-hidden="true">✓</span> Revise os ajustes antes de aplicar</td><td>Confira cada opção nas configurações do Windows</td></tr>
+      <tr><th scope="row"><span aria-hidden="true">▣</span> Seu PC</th><td><span aria-hidden="true">✓</span> Atendimento remoto opcional, com sua autorização</td><td>Você faz os ajustes diretamente no seu PC</td></tr>
+      <tr><th scope="row"><span aria-hidden="true">↶</span> Reversão</th><td><span aria-hidden="true">✓</span> Opções de reversão previstas por ajuste</td><td>Guarde os valores originais para restaurar depois</td></tr>
+      <tr><th scope="row"><span aria-hidden="true">▤</span> Custo</th><td><span aria-hidden="true">✓</span> Veja a seção Planos para acompanhar os valores</td><td>Use as ferramentas inclusas no Windows</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+  <section class="section about" id="sobre" aria-labelledby="about-title">
+ <div class="wrap">
+  <div class="section-head"><p class="eyebrow">Sobre nós</p><h2 id="about-title">Conheça quem está por trás do <em>Osuk Tune</em></h2><p>Somos a Osuk Optimizers, uma equipe brasileira focada em desempenho para jogos. No Discord, você pode trocar experiências com a comunidade e conversar com a equipe.</p></div>
+
+  <div class="panel community-panel discord-card" id="comunidade">
+  <img class="discord-banner" src="osuk-discord-banner.webp" alt="" width="960" height="540" loading="lazy">
+  <div class="discord-content">
+    <div class="discord-identity"><img class="server-avatar" src="osuk-discord.png" alt="Servidor Osuk Optimizers no Discord" width="68" height="68" loading="lazy"><div><p class="discord-platform">Discord</p><h3>OSUK OTIMIZERS <span aria-hidden="true">🇧🇷</span></h3></div></div>
+    <p class="discord-bio">Servidor oficial da Osuk Optimizers para quem joga no PC.</p>
+    <dl class="discord-stats"><div><dt>Membros</dt><dd>8.465</dd></div><div><dt>Online</dt><dd>411</dd></div></dl>
+    <p class="discord-date">Contagens aproximadas em 17/11/2026</p>
+    <ul class="discord-perks"><li><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Troque dicas sobre ajustes e desempenho.</span></li><li><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Confira os relatos no canal #avaliações.</span></li><li><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h4v5H4zm16 0h-4v5h4z"/></svg><span>Solicite atendimento via AnyDesk em #fazer-otimização.</span></li></ul>
+    <div class="about-actions"><a class="button primary" href="https://discord.gg/X3Ap3CNPxs">Entrar no Discord<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="button secondary" href="https://www.tiktok.com/@osuk_otimizers">Ver TikTok<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+  </div>
+</div>
+ </div>
+</section>
+  <section class="section" id="planos" aria-labelledby="plans-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Planos</p><h2 id="plans-title">Opções de acesso.</h2><p>Os planos e preços serão anunciados aqui.</p></div>
+    </div>
+  </section>
+  <section class="section download" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="download-card release-card">
+    <div class="release-main">
+      <p class="release-status">Aguardando lançamento</p>
+      <h2 id="download-title">Baixe o <em>Osuk Tune</em></h2>
+      <p class="release-description">O instalador oficial para Windows ficará disponível aqui. Acompanhe o Discord para saber quando a primeira versão sair.</p>
+      <div class="release-actions"><button class="button primary" type="button" disabled><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>Download indisponível</button><a class="button secondary" href="https://discord.gg/X3Ap3CNPxs">Acompanhar no Discord</a></div>
+    </div>
+    <ul class="release-facts"><li><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zm4 15h8m-4-4v4"/></svg>Windows 10 e 11</li><li><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6zm3 8h6m-6 4h6"/></svg>Guia junto do instalador</li><li><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4 3 7 7 10 4-3 7-6 7-10V6l-7-3Z"/></svg>SHA-256 na publicação</li></ul>
+  </div>
+    </div>
+  </section>
+  <section class="section" id="duvidas" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">FAQ</p><h2 id="faq-title">Perguntas frequentes</h2><p>Sobre os testes, o instalador e o acesso ao Osuk Tune.</p></div>
+      <div class="faq-list">
+        <details><summary>O que é o Osuk Tune?</summary><p>É um app de otimização de PC com foco no desempenho em jogos.</p></details>
+        <details><summary>Quanto FPS eu posso ganhar?</summary><p>O resultado depende do hardware, do jogo e das configurações. O gráfico da página usa dados simulados para ilustrar a estabilidade dos quadros.</p></details>
+        <details><summary>Posso baixar o Osuk Tune agora?</summary><p>O instalador ainda está indisponível. Consulte a seção Download para verificar a disponibilidade.</p></details>
+        <details><summary>Quanto vai custar?</summary><p>Os preços e modalidades de acesso estão em definição.</p></details>
+        <details><summary>Quais versões do Windows serão compatíveis?</summary><p>Consulte a seção Download quando o instalador for publicado para conferir os requisitos da versão.</p></details>
+        <details><summary>Vai ser possível desfazer os ajustes?</summary><p>As opções de reversão serão documentadas por versão junto aos ajustes disponíveis.</p></details>
+        <details><summary>Vou precisar criar uma conta?</summary><p>Os requisitos de conta e licença serão divulgados quando as modalidades de acesso forem confirmadas.</p></details>
+        <details><summary>Como conferir a origem do instalador?</summary><p>Use o arquivo da seção Download e compare seu SHA-256 com o valor publicado para aquela versão.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#inicio"><i class="brand-symbol" aria-hidden="true"></i>Osuk Tune</a>
+        <p>Otimização de PCs para jogos, com foco em fluidez, resposta e controle sobre os ajustes.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navegação do rodapé"><div class="footer-group"><h2>Produto</h2><ul><li><a href="#painel">Painel</a></li><li><a href="#jogos">Desempenho</a></li><li><a href="#download">Download</a></li><li><a href="#planos">Planos</a></li></ul></div>
+<div class="footer-group"><h2>Conta</h2><ul><li><a href="/conta?lang=pt-BR">Área da conta</a></li><li><a href="#duvidas">Perguntas frequentes</a></li></ul></div>
+<div class="footer-group"><h2>Suporte</h2><ul><li><a href="https://discord.gg/X3Ap3CNPxs">Falar no Discord</a></li><li><a href="#comunidade">Comunidade</a></li><li><a href="https://www.tiktok.com/@osuk_otimizers">TikTok</a></li></ul></div></nav>
+    </div>
+    <div class="footer-meta">
+      <small>© 2026 Osuk Tune</small>
+      <nav class="footer-locales" aria-label="Idioma do site"><a href="./index.html" lang="pt-BR" aria-current="page">Português</a><a href="./english.html" lang="en">English</a><a href="./espanol.html" lang="es">Español</a><a href="./francais.html" lang="fr">Français</a><a href="./deutsch.html" lang="de">Deutsch</a><a href="./italiano.html" lang="it">Italiano</a></nav>
+      <small>Feito para Windows 10 e 11</small>
+    </div>
+  </div>
+</footer>
+<a class="discord-support" href="https://discord.gg/X3Ap3CNPxs" aria-label="Suporte no Discord" title="Suporte no Discord"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v6a4 4 0 0 1-4 4h-3M4 13h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2zm16 0h-3a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h2"/></svg></a>
+<script>
+  const games = [
+    {name:"Counter-Strike 2", image:"counter-strike", fps:[118,132], category:"FPS competitivo", tip:"Use o mesmo mapa e observe as quedas de FPS em cenas com fumaça."},
+    {name:"Valorant", image:"valorant", fps:[168,184], category:"FPS tático", tip:"Repita o percurso e compare a fluidez quando várias habilidades aparecem na tela."},
+    {name:"Fortnite", image:"fortnite", fps:[105,116], category:"Battle royale", tip:"Compare o desempenho ao construir e editar com o mesmo modo de renderização."},
+    {name:"Call of Duty", image:"call-of-duty", fps:[83,92], category:"FPS militar", tip:"Mantenha o preset fixo e repita a medição depois que os shaders carregarem."},
+    {name:"GTA V", image:"gta-5", fps:[101,109], category:"Mundo aberto", tip:"Refaça o mesmo trajeto pela cidade para comparar o carregamento de texturas."},
+    {name:"Free Fire", image:"free-fire", fps:[96,106], category:"Battle royale mobile", tip:"No emulador, mantenha a resolução e o limite de quadros entre os testes."},
+    {name:"Minecraft", image:"minecraft", fps:[142,155], category:"Sandbox", tip:"Use o mesmo mundo, distância de renderização e configuração de shaders."},
+    {name:"Roblox", image:"roblox", fps:[88,95], category:"Plataforma", tip:"Teste na mesma experiência, com o mesmo nível gráfico e uma rota parecida."}
+  ];
+  const formatChange = new Intl.NumberFormat("pt-BR", {style:"percent", signDisplay:"exceptZero", maximumFractionDigits:1});
+  const benchmarkGrid = document.getElementById("benchmark-grid");
+  const fpsCaptions = ["Antes dos ajustes","Depois dos ajustes"];
+  for (const game of games) {
+    const card = document.createElement("article");
+    card.className = "card benchmark-card";
+    const [before, after] = game.fps;
+    const max = Math.max(before, after);
+    const readings = game.fps.map((value, index) => `
+      <div class="benchmark-reading">
+        <span>${fpsCaptions[index]}</span><strong>${value} FPS</strong>
+        <meter min="0" max="${max}" value="${value}" aria-hidden="true"></meter>
+      </div>`).join("");
+    card.innerHTML = `
+      <div class="benchmark-title">
+        <span class="benchmark-icon"><img src="game-icons/${game.image}.png" alt="" width="28" height="28" loading="lazy"></span>
+        <div><small>${game.category}</small><h3>${game.name}</h3></div>
+      </div>
+      <div class="benchmark-fields">${readings}</div>
+      <output>${formatChange.format((after - before) / before)} de variação</output>
+      <p>${game.tip}</p>`;
+    benchmarkGrid.append(card);
+  }
+
+  const scenarios = {
+    before: { label: "Antes · variação maior entre quadros", samples: [43,53,45,61,31,50,48,62,37,52,24,57,61,43,56,34,58,46,62,50,39,56,47] },
+    after: { label: "Depois · quadro mais estável", samples: [43,53,45,61,31,50,48,62,37,52,58,64,69,73,75,74,76,75,76,77,75,76,76] }
+  };
+  const metrics = {
+    cpu: { label: "Uso de CPU", samples: [24,27,21,32,27,38,33,45,35,42,30,48,36,48,42,53,41,47,34,41,38] },
+    ram: { label: "Uso de memória", samples: [40,45,44,46,43,49,46,46,53,52,55,51,52,55,53,51,55,54,57,54,52] },
+    disk: { label: "Atividade do disco", samples: [9,14,10,31,10,12,10,25,35,18,8,17,12,29,15,10,16,17,21,10,12] }
+  };
+
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function drawChart(canvas, samples, stroke, progress, pointer) {
+    const context = canvas.getContext("2d");
+    const {width, height} = canvas.getBoundingClientRect();
+    if (!context || !width || !height) return;
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const pixelWidth = Math.round(width * ratio);
+    const pixelHeight = Math.round(height * ratio);
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    context.clearRect(0, 0, width, height);
+
+    context.beginPath();
+    context.strokeStyle = "#403052";
+    context.lineWidth = 1;
+    for (let row = 1; row <= 4; row++) {
+      const y = height * row / 5;
+      context.moveTo(0, y);
+      context.lineTo(width, y);
+    }
+    for (let column = 1; column <= 8; column++) {
+      const x = width * column / 9;
+      context.moveTo(x, 0);
+      context.lineTo(x, height);
+    }
+    context.stroke();
+
+    context.save();
+    context.beginPath();
+    context.rect(0, 0, width * progress, height);
+    context.clip();
+    const curve = new Path2D();
+    samples.forEach((value, index) => {
+      const x = width * index / (samples.length - 1);
+      const y = height * (1 - value / 93);
+      if (index === 0) curve.moveTo(x, y);
+      else curve.lineTo(x, y);
+    });
+    const fill = new Path2D(curve);
+    fill.lineTo(width, height);
+    fill.lineTo(0, height);
+    fill.closePath();
+    const gradient = context.createLinearGradient(0, 0, 0, height);
+    gradient.addColorStop(0, stroke + "88");
+    gradient.addColorStop(1, stroke + "00");
+    context.fillStyle = gradient;
+    context.fill(fill);
+    context.strokeStyle = stroke;
+    context.lineWidth = 2;
+    context.lineJoin = "round";
+    context.stroke(curve);
+    context.restore();
+
+    if (pointer !== null && progress === 1) {
+      const index = Math.round(pointer * (samples.length - 1));
+      const x = width * index / (samples.length - 1);
+      const y = height * (1 - samples[index] / 93);
+      context.beginPath();
+      context.moveTo(x, 0);
+      context.lineTo(x, height);
+      context.setLineDash([4, 4]);
+      context.strokeStyle = "#e4c9ff99";
+      context.lineWidth = 1;
+      context.stroke();
+      context.setLineDash([]);
+      context.beginPath();
+      context.arc(x, y, 4, 0, Math.PI * 2);
+      context.fillStyle = "#ead9ff";
+      context.fill();
+    }
+  }
+
+  function bindChart({canvasId, labelId, key, data, initial, getColor}) {
+    const canvas = document.getElementById(canvasId);
+    const label = document.getElementById(labelId);
+    const buttons = document.querySelectorAll("[data-" + key + "]");
+    let active = initial;
+    let samples = data[active].samples;
+    const openingChart = canvasId === "fps" && document.documentElement.classList.contains("hero-intro") && !reduceMotion.matches;
+    let progress = openingChart ? 0 : 1;
+    let pointer = null;
+    let frame;
+    const redraw = () => drawChart(canvas, samples, getColor(active), progress, pointer);
+    const animate = update => {
+      cancelAnimationFrame(frame);
+      if (reduceMotion.matches) {
+        update(1);
+        redraw();
+        return;
+      }
+      const start = performance.now();
+      const tick = now => {
+        const elapsed = Math.min(1, (now - start) / 650);
+        update(1 - (1 - elapsed) ** 3);
+        redraw();
+        if (elapsed < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    buttons.forEach(button => button.addEventListener("click", () => {
+      if (active === button.dataset[key]) return;
+      active = button.dataset[key];
+      label.textContent = data[active].label;
+      canvas.setAttribute("aria-label", "Gráfico ilustrativo — " + data[active].label);
+      buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      const previous = samples;
+      const next = data[active].samples;
+      progress = 1;
+      animate(amount => {
+        samples = next.map((value, index) => previous[index] + (value - previous[index]) * amount);
+      });
+    }));
+    canvas.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse") return;
+      const bounds = canvas.getBoundingClientRect();
+      pointer = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+      redraw();
+    });
+    canvas.addEventListener("pointerleave", () => {
+      pointer = null;
+      redraw();
+    });
+    const entrance = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      entrance.disconnect();
+      const drawEntrance = () => { if (active === initial) animate(amount => { progress = amount; }); };
+      if (openingChart) setTimeout(drawEntrance, 310);
+      else drawEntrance();
+    }, { threshold: 0.25 });
+    entrance.observe(canvas);
+    new ResizeObserver(redraw).observe(canvas);
+  }
+
+  bindChart({canvasId:"fps",labelId:"fps-status",key:"mode",data:scenarios,initial:"after",getColor:mode => mode === "after" ? "#bd8bff" : "#9f81c4"});
+  bindChart({canvasId:"telemetry",labelId:"metric-label",key:"metric",data:metrics,initial:"cpu",getColor:() => "#bd8bff"});
+
+  const seen = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting || window.scrollY < 40) continue;
+      seen.unobserve(target);
+      if (reduceMotion.matches || target.contains(document.activeElement)) continue;
+      const grouped = target.matches(".section-head,.benchmark-grid,.cols,.faq-list");
+      const items = grouped ? [...target.children] : [target];
+      for (const [index, item] of items.entries()) {
+        const rank = target.matches(".benchmark-grid") ? index % 4 : index;
+        item.animate([{opacity:.48,translate:"0 18px"},{opacity:1,translate:"0 0"}],{
+          duration:580,delay:Math.min(rank,3)*54,fill:"backwards",easing:"cubic-bezier(.21,.8,.27,1)"
+        });
+      }
+    }
+  }, {rootMargin:"0px 0px -5% 0px"});
+  document.querySelectorAll(".section-head,.app,.cols,.benchmark-grid,.latency-panel,.table,.tune-table,.community-panel,.split,.download-card,.faq-list").forEach(element => seen.observe(element));
+
+
+  const surfaces = ".hero-chart,.app,.card,.panel,.latency-panel,.download-card";
+  document.querySelectorAll(surfaces).forEach(surface => surface.classList.add("fx-surface"));
+  const cursor = document.createElement("div");
+  cursor.className = "fx-cursor";
+  cursor.setAttribute("aria-hidden","true");
+  document.body.append(cursor);
+  let pointerFrame;
+  let litSurface;
+  let aimedButton;
+  function clearPointer() {
+    cancelAnimationFrame(pointerFrame);
+    cursor.classList.remove("is-visible");
+    litSurface?.classList.remove("fx-lit");
+    aimedButton?.classList.remove("fx-aim");
+    litSurface = null;
+    aimedButton = null;
+  }
+  document.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || reduceMotion.matches) return;
+    cancelAnimationFrame(pointerFrame);
+    pointerFrame = requestAnimationFrame(() => {
+      const {clientX, clientY, target} = event;
+      cursor.style.transform = "translate(" + clientX + "px," + clientY + "px)";
+      cursor.classList.add("is-visible");
+      cursor.classList.toggle("is-interactive", Boolean(target.closest("a,button,input,summary")));
+
+      const surface = target.closest(surfaces);
+      if (surface !== litSurface) litSurface?.classList.remove("fx-lit");
+      litSurface = surface;
+      if (surface) {
+        const rect = surface.getBoundingClientRect();
+        surface.style.setProperty("--fx-x", (clientX - rect.left) + "px");
+        surface.style.setProperty("--fx-y", (clientY - rect.top) + "px");
+        surface.classList.add("fx-lit");
+      }
+      const button = target.closest(".button");
+      if (button !== aimedButton) aimedButton?.classList.remove("fx-aim");
+      aimedButton = button;
+      if (button) {
+        const rect = button.getBoundingClientRect();
+        button.style.setProperty("--arrow-x", ((clientX - rect.left) / rect.width - .5) * 9 + "px");
+        button.style.setProperty("--arrow-y", ((clientY - rect.top) / rect.height - .5) * 7 + "px");
+        button.classList.add("fx-aim");
+      }
+    });
+  }, {passive:true});
+  document.documentElement.addEventListener("pointerleave", clearPointer);
+  window.addEventListener("blur", clearPointer);
+  reduceMotion.addEventListener("change", clearPointer);
+
+  document.addEventListener("click", event => {
+    const button = event.target.closest(".button");
+    if (!button || button.id === "simulate-click" || reduceMotion.matches) return;
+    const rect = button.getBoundingClientRect();
+    const sparkle = document.createElement("span");
+    sparkle.className = "fx-click";
+    sparkle.setAttribute("aria-hidden","true");
+    if (event.detail) {
+      sparkle.style.setProperty("--click-x", (event.clientX - rect.left) + "px");
+      sparkle.style.setProperty("--click-y", (event.clientY - rect.top) + "px");
+    }
+    button.append(sparkle);
+    const burst = sparkle.animate([{opacity:1,scale:".5"},{opacity:0,scale:"5"}], {duration:500,easing:"ease-out"});
+    burst.onfinish = () => sparkle.remove();
+  });
+
+  document.querySelectorAll(".faq-list details").forEach(detail => {
+    detail.addEventListener("toggle", () => {
+      if (!detail.open || reduceMotion.matches) return;
+      detail.querySelector("p").animate(
+        [{opacity:0,translate:"0 -7px"},{opacity:1,translate:"0 0"}],
+        {duration:280,easing:"ease-out"}
+      );
+    });
+  });
+
+  const app = document.querySelector(".app");
+  app.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || reduceMotion.matches) return;
+    const bounds = app.getBoundingClientRect();
+    app.style.setProperty("--tilt-x", (0.5 - (event.clientY - bounds.top) / bounds.height) * 5 + "deg");
+    app.style.setProperty("--tilt-y", ((event.clientX - bounds.left) / bounds.width - 0.5) * 6 + "deg");
+    app.classList.add("pointer-lit");
+  });
+  app.addEventListener("pointerleave", () => {
+    app.style.removeProperty("--tilt-x");
+    app.style.removeProperty("--tilt-y");
+    app.classList.remove("pointer-lit");
+  });
+
+  const clickDemo = document.getElementById("simulate-click");
+  const latencyStatus = document.getElementById("latency-status");
+  const latencyAfter = document.getElementById("latency-after");
+  const latencyAfterBar = document.getElementById("latency-after-bar");
+  const stages = [...document.querySelectorAll(".stages li")];
+  const latencySteps = [54, 52, 50, 48];
+  const initialLatency = 56;
+  let stageTimer;
+  const setReading = value => {
+    latencyAfter.textContent = value + " ms";
+    latencyAfterBar.style.setProperty("--bar", (value / initialLatency * 100) + "%");
+  };
+
+  function playLatency({manual = false} = {}) {
+    clearTimeout(stageTimer);
+    const highlight = (index, complete = false) => {
+      stages.forEach((stage, position) => {
+        stage.classList.toggle("is-active", position === index);
+        stage.classList.toggle("is-done", complete || position < index);
+      });
+    };
+    if (reduceMotion.matches) {
+      highlight(-1, true);
+      latencyStatus.textContent = "Periférico, sistema, vídeo e rede";
+      setReading(latencySteps.at(-1));
+      return;
+    }
+    if (manual) {
+      const ripple = document.createElement("span");
+      ripple.className = "click-ripple";
+      ripple.setAttribute("aria-hidden", "true");
+      clickDemo.append(ripple);
+      const wave = ripple.animate(
+        [{scale: 0.6, opacity: 1}, {scale: 3, opacity: 0}],
+        {duration: 480, easing: "ease-out"}
+      );
+      wave.onfinish = () => ripple.remove();
+    }
+    setReading(initialLatency);
+    highlight(0);
+    latencyStatus.textContent = "Percorrendo as etapas do clique…";
+    function advance(index) {
+      highlight(index);
+      setReading(latencySteps[index]);
+      if (index + 1 < stages.length) {
+        stageTimer = setTimeout(() => advance(index + 1), 480);
+      } else {
+        stageTimer = setTimeout(() => {
+          highlight(-1, true);
+          latencyStatus.textContent = "Periférico, sistema, vídeo e rede";
+        }, 480);
+      }
+    }
+    stageTimer = setTimeout(() => advance(0), 420);
+  }
+
+  const latencyEntrance = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    latencyEntrance.disconnect();
+    if (!reduceMotion.matches) playLatency();
+  }, {threshold:0.4});
+  latencyEntrance.observe(document.querySelector(".latency-panel"));
+  clickDemo.addEventListener("click", () => {
+    latencyEntrance.disconnect();
+    playLatency({manual:true});
+  });
+</script>
+<script src="site-polish.js?v=41"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c06f49cf4af19f',t:'MTc5NzYyMDY4MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c06f49cf4af19f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

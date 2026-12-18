@@ -1,0 +1,2 @@
+d0c90544ea148a3b9fd68b33e81304acadea2c644a298b68b5b0db4096339285  OsukTune-beta-1.02.exe
+d0c90544ea148a3b9fd68b33e81304acadea2c644a298b68b5b0db4096339285  /tmp/opencode/osuk-test/site.exe

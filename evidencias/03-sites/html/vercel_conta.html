@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <script>
+    if(location.protocol==='file:'){
+      const page=location.pathname.endsWith('/checkout.html')?'checkout':'conta';
+      location.replace('https://osuk-tune.vercel.app/'+page+'.html'+location.search);
+    }else if(location.hostname.endsWith('.vercel.app') && location.hostname!=='osuk-tune.vercel.app'){
+      location.replace('https://osuk-tune.vercel.app'+location.pathname+location.search);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080c">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Conta OsukTune">
+  <title>Conta OsukTune</title>
+  <link rel="icon" href="assets/orbit.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/account.css?v=launch2">
+  <script defer src="assets/locales.js"></script>
+  <script defer src="assets/profile.js?v=1"></script>
+  <script defer src="assets/account.js?v=launch2"></script>
+  <link rel="stylesheet" href="assets/profile.css?v=1">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="crown" viewBox="0 0 24 24"><path d="M4 17 2 6l6 5 4-8 4 8 6-5-2 11Z" fill="currentColor" stroke-width="1.1"/><path d="M5 21h14"/></symbol>
+      <symbol id="forever" viewBox="0 0 24 24"><path d="M12 12C8 5 2 5 2 12s6 7 10 0 10-7 10 0-6 7-10 0Z"/></symbol>
+      <symbol id="pix-logo" viewBox="0 0 24 24"><path d="m4 7 5-5a4 4 0 0 1 6 0l5 5h-3l-5 5-5-5Zm0 10 5 5a4 4 0 0 0 6 0l5-5h-3l-5-5-5 5ZM2 9 0 12l2 3h4l3-3-3-3Zm20 0 2 3-2 3h-4l-3-3 3-3Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="qr-icon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4m-7 0h2m5-7h.1"/></symbol>
+      <symbol id="user-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></symbol>
+      <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+      <symbol id="discord" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M20.3 4.37a19.8 19.8 0 0 0-4.88-1.52l-.61 1.24a18.6 18.6 0 0 0-5.59 0L8.58 2.85A19.7 19.7 0 0 0 3.7 4.37C.61 8.94-.32 13.4.1 17.78a19.7 19.7 0 0 0 5.97 3.03l1.24-2.03a12.5 12.5 0 0 1-1.92-.94l.47-.36a14.1 14.1 0 0 0 12.26 0l.48.37a14 14 0 0 1-1.91.93l1.23 2.03a19.6 19.6 0 0 0 5.96-3.03c.5-5.07-.87-9.48-3.58-13.41ZM8.02 15.18c-1.18 0-2.15-1.08-2.15-2.42s.94-2.43 2.15-2.43 2.19 1.1 2.16 2.43c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.94-2.43 2.15-2.43 2.19 1.1 2.16 2.43c0 1.34-.95 2.42-2.16 2.42Z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" height="15" width="20" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V8a5 5 0 1 1 10 0v2m-5 5v2"/></symbol>
+      <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12C6 3 18 3 22 12 18 21 6 21 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="license" viewBox="0 0 24 24"><path d="M10 11a6.5 6.5 0 1 1 4 4l-2 2h-2v2H8v2H3v-3Z"/><circle cx="17" cy="8" r="1"/></symbol>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 6 5 9 8 11 3-2 8-5 8-11V5Z"/><path d="m9 12 2 2 4-5"/></symbol>
+      <symbol id="history" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></symbol>
+      <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4.5 16Q3 16 3 14.5v-10Q3 3 4.5 3h10Q16 3 16 4.5"/></symbol>
+      <symbol id="google" viewBox="0 0 24 24" stroke="none">
+        <path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h6a5.2 5.2 0 0 1-2.2 3.4v2.8h3.5c2.1-2 3.3-4.8 3.3-8.2Z"/>
+        <path fill="#34A853" d="M12 23c3 0 5.4-1 7.3-2.6l-3.5-2.8c-1 .7-2.3 1.1-3.8 1.1a6.6 6.6 0 0 1-6.2-4.6H2.1v2.8A11 11 0 0 0 12 23Z"/>
+        <path fill="#FBBC05" d="M5.8 14.1a6.4 6.4 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8Z"/>
+        <path fill="#EA4335" d="M12 5.3c1.7 0 3.1.6 4.3 1.7l3.2-3.1A11 11 0 0 0 2.1 7.1l3.7 2.8A6.6 6.6 0 0 1 12 5.3Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="bar">
+      <a class="brand" href="index.html"><img class="orbit-mark" src="assets/orbit.svg" width="40" height="40" alt="">OsukTune</a>
+      <a class="back" href="index.html"><svg aria-hidden="true"><use href="#arrow"/></svg>Voltar ao site</a>
+    </div>
+  </header>
+  <main>
+    <div class="layout">
+      <section class="summary">
+        <div class="eyebrow">Minha conta</div>
+        <h1>Sua conta <span>OsukTune</span></h1>
+        <p>Acesse seu plano, suas compras e seu código de ativação em um só lugar.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#license"/></svg><div><h3>Licença Pro</h3><p>Copie o código e ative o Pro no aplicativo.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#history"/></svg><div><h3>Histórico de compras</h3><p>Acompanhe cada pagamento até a confirmação.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#shield"/></svg><div><h3>Acesso à sua conta</h3><p>Use o mesmo método de entrada ao trocar de PC.</p></div></li>
+        </ul>
+        <div class="pass-stage" aria-hidden="true">
+          <div class="pass">
+            <div class="pass-art"><i></i><i></i><i></i><img src="assets/orbit.svg" alt=""></div>
+            <span class="pass-top"><svg><use href="#crown"/></svg> PRO</span>
+            <strong>OsukTune</strong>
+            <span class="pass-bottom"><svg><use href="#forever"/></svg> Licença vitalícia</span>
+          </div>
+        </div>
+        <div class="preview"><img src="assets/dashboard.png" alt="" width="1432" height="804"></div>
+        <div id="review" hidden>
+          <div class="row"><h2>Resumo do pedido</h2><a class="link" href="planos.html">Ver planos</a></div>
+          <div class="row item-line"><span>OsukTune Pro</span><span>R$ 92,25</span></div>
+          <div class="row" id="saving" hidden><span>Desconto de 60%</span><span>− R$ 55,35</span></div>
+          <div class="row total-line"><span>Total via Pix</span><strong id="total">—</strong></div>
+          <p id="buyer-note">Entre ou crie sua conta para receber a licença.</p>
+        </div>
+      </section>
+      <section class="panel" aria-label="Minha conta">
+        <div class="steps" hidden><span><b>1</b> Conta</span><i></i><span><b>2</b> Pix</span><i></i><span><b>3</b> Licença</span></div>
+        <p role="status" id="feedback" tabindex="-1" hidden></p>
+        <button type="button" class="link" id="retry-session" hidden>Tentar novamente</button>
+        <div id="access">
+          <button type="button" class="link" id="cancel-switch" hidden>← Voltar à conta atual</button>
+          <div class="tabs">
+            <button type="button" id="login" aria-pressed="true">Entrar</button>
+            <button type="button" id="register" aria-pressed="false">Criar conta</button>
+          </div>
+          <h2 id="welcome">Bem-vindo de volta</h2>
+          <p id="subtitle">Entre com seu e-mail e senha.</p>
+          <form method="post" action="/api/login" novalidate>
+            <label for="email">E-mail</label>
+            <div class="field">
+              <svg aria-hidden="true"><use href="#mail"/></svg>
+              <input id="email" name="email" type="email" inputmode="email" maxlength="254" autocomplete="username" placeholder="nome@dominio.com" autocapitalize="off" spellcheck="false" required disabled>
+            </div>
+            <label for="password">Senha</label>
+            <div class="field">
+              <svg aria-hidden="true"><use href="#lock"/></svg>
+              <input id="password" name="password" type="password" minlength="10" maxlength="128" autocomplete="current-password" required disabled>
+              <button type="button" id="eye-toggle" aria-label="Mostrar senha" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/><path d="M3 3l18 18"/></svg></button>
+            </div>
+            <div class="row login-hints"><p id="hint">Use de 10 a 128 caracteres.</p><a href="https://discord.gg/sg2b7gfcVM" rel="noopener noreferrer" target="_blank">Ajuda para entrar ↗</a></div>
+            <button class="button violet" id="submit" type="submit" disabled><span>Entrar</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </form>
+          <div class="separator">Ou continue com</div>
+          <div class="social">
+            <button id="google-auth" type="button" disabled><svg aria-hidden="true"><use href="#google"/></svg>Google</button>
+            <button id="discord-auth" type="button" disabled><svg aria-hidden="true"><use href="#discord"/></svg>Discord</button>
+          </div>
+
+        </div>
+        <div id="account" hidden>
+          <div id="hub-intro" class="hub-only"><h1>Minha conta</h1><p>Gerencie seu perfil, sua licença e seus downloads.</p></div>
+          <div id="profile-card">
+          <div class="hub-only profile-actions">
+            <button id="edit-profile" data-art="pen">Editar perfil</button>
+            <button id="email-info" aria-expanded="false" aria-controls="email-note" data-art="mail">Alterar e-mail</button>
+            <button id="edit-password" data-art="key">Alterar senha</button>
+            <a href="https://discord.gg/sg2b7gfcVM" target="_blank" rel="noopener" data-art="help">Suporte</a>
+          </div>
+          <div id="email-note" class="hub-only" hidden><p>Para solicitar a troca de e-mail, abra um chamado no Discord. A equipe precisa confirmar que a conta é sua. Nunca envie sua senha ou o código da licença.</p><a class="link" href="https://discord.gg/sg2b7gfcVM" target="_blank" rel="noopener">Falar com o suporte ↗</a></div>
+          <div class="row"><h2>Minha conta</h2><button class="link" id="logout">Sair</button></div>
+          <div class="identity-line"><span class="avatar portrait" aria-hidden="true"></span><div><strong id="full-name" class="hub-only"></strong><p id="identity"></p><small id="method"></small></div><button type="button" id="switch-user" class="link">Trocar conta</button></div>
+          </div>
+          <div class="plan">
+            <div class="hub-only section-tag">LICENÇA</div>
+            <h2 class="hub-only" id="plan-title"></h2>
+            <div class="row plan-head"><h3>OsukTune <span id="tier"></span></h3></div><div class="account-pricing" hidden><b>Pro</b><s id="old-price">R$ 92,25</s><strong id="price"></strong><span id="discount">−60%</span></div>
+            <p id="order-status" role="status" hidden></p>
+            <div id="free">
+              <p id="offer"></p><a class="button violet" id="purchase" href="checkout.html">Comprar Pro →</a>
+              <form id="checkout" action="/api/checkout" method="post" hidden>
+                <div class="pix-title"><svg aria-hidden="true"><use href="#pix-logo"/></svg><div>Pix<small>Pagamento único pela Torviko</small></div><span aria-hidden="true">✓</span></div>
+                <label for="name">Nome completo</label>
+                <div class="field"><svg aria-hidden="true"><use href="#user-icon"/></svg><input id="name" placeholder="Nome de quem vai pagar" name="name" autocomplete="name" minlength="2" maxlength="120" required disabled></div>
+                <button class="button violet" id="buy" disabled><svg aria-hidden="true"><use href="#qr-icon"/></svg><span>Gerar Pix</span></button><small>Após a confirmação, o código Pro aparece nesta conta.</small>
+              </form>
+              <div id="pix" hidden>
+                <img id="qr" width="192" height="192" alt="QR Code Pix">
+                <p id="expires"></p><p id="remaining" role="timer"></p>
+                <textarea id="pix-string" readonly rows="2" aria-label="Pix Copia e Cola"></textarea>
+                <button class="button violet" id="copy-pix">Copiar Pix</button>
+              </div>
+            </div>
+            <div id="pro">
+              <p>Copie o código e abra o OsukTune. No perfil, escolha “Ativar código”, cole a licença e clique em “Ativar licença”.</p>
+              <div class="code-actions">
+                <button class="button violet" id="copy"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copiar código</span></button>
+                <button class="link" id="reveal" aria-expanded="false" aria-controls="code">Ver código</button>
+              </div>
+              <textarea id="code" readonly rows="4" aria-label="Código de ativação" hidden></textarea>
+              <a id="paid-download" class="link" href="downloads/OsukTune-beta-1.02.exe" download>Baixar OsukTune para Windows ↓</a>
+            </div>
+          </div>
+          <div class="order-area"><div class="row history-row"><h3>Histórico de compras</h3><button class="link" id="refresh">Atualizar</button></div>
+          <ul id="orders"></ul></div>
+          <section class="hub-only hub-grid" aria-label="Recursos do plano">
+            <article class="perks base">
+              <h3><svg><use href="#shield"/></svg>Incluído no Grátis</h3>
+              <ul>
+                <li data-art="gauge">Diagnóstico e nota de desempenho</li>
+                <li data-art="layers">Limpeza básica, memória e inicialização</li>
+                <li data-art="globe">Comparação de servidores DNS</li>
+                <li data-art="cpu">FPS Boost básico</li>
+                <li data-art="sliders">Debloat de anúncios e serviços</li>
+                <li data-art="spark">Otimização rápida com ajustes grátis</li>
+              </ul>
+            </article>
+            <article class="perks premium">
+              <h3><svg><use href="#crown"/></svg><span id="premium-label">Desbloqueie com o Pro</span></h3>
+              <ul>
+                <li data-art="cpu">Ajustes de CPU, GPU, SSD e rede</li>
+                <li data-art="game">Game Boost e perfis por jogo</li>
+                <li data-art="gauge">Input Lag, mouse e teclado</li>
+                <li data-art="sliders">Personalização do Windows</li>
+                <li data-art="layers">Debloat completo</li>
+                <li data-art="spark">Limpeza avançada e drivers</li>
+              </ul>
+              <a class="button violet" id="see-plans" href="planos.html">Ver licenças</a>
+            </article>
+          </section>
+          <article class="hub-only hub-tile affiliate"><div class="section-tag">PROGRAMA DE AFILIADOS</div><h3 data-art="spark">Quer indicar o OsukTune?</h3><p>Converse com a equipe no Discord para conhecer as regras e solicitar sua participação.</p><a href="https://discord.gg/sg2b7gfcVM" target="_blank" rel="noopener">Quero me afiliar ↗</a></article>
+          <section class="hub-only hub-grid">
+            <article class="hub-tile"><h3 data-art="down">Baixar OsukTune</h3><p>Beta 1.02 · Windows 10 e 11</p><p>Se você tem o Pro, copie o código na seção Licença e cole em “Desbloquear o Pro” no app.</p><a data-art="down" href="downloads/OsukTune-beta-1.02.exe" download>Baixar para Windows</a></article>
+            <article class="hub-tile"><h3 data-art="help">Precisa de ajuda?</h3><p>Tire dúvidas sobre sua conta, o pagamento via Pix ou a ativação da licença com a equipe no Discord.</p><a href="https://discord.gg/sg2b7gfcVM" target="_blank" rel="noopener"><svg><use href="#discord"/></svg>Entrar no Discord</a></article>
+          </section>
+          <div class="hub-only privacy-row"><div><h3>Excluir conta</h3><p>Solicite a exclusão dos seus dados ao suporte.</p></div><a href="https://discord.gg/sg2b7gfcVM" target="_blank" rel="noopener">Solicitar exclusão</a></div>
+          <div class="hub-only hub-foot"><span id="joined"></span><a href="termos.html">Termos</a><a href="privacidade.html">Privacidade</a></div>
+        </div>
+        <a id="return-account" class="link" hidden href="conta.html">Voltar à minha conta</a>
+        <a id="guest-buy" class="link" href="checkout.html" hidden>Comprar Pro →</a>
+        <a id="local" class="button violet" hidden href="https://osuk-tune.vercel.app/conta.html">Entrar no site</a>
+        <noscript>Ative o JavaScript para acessar sua conta.</noscript>
+      </section>
+    </div>
+  </main>
+  <dialog id="profile-dialog" aria-labelledby="edit-title">
+    <form id="settings-form" method="dialog">
+      <div class="row"><h2 id="edit-title">Editar perfil</h2><button type="button" aria-label="Fechar" id="close-settings">×</button></div>
+      <fieldset id="name-fields">
+        <div class="photo-row"><span class="portrait" id="edit-photo"></span><div><button class="link" type="button" id="pick-photo" data-art="camera">Escolher foto</button><button type="button" class="link" id="remove-photo">Remover foto personalizada</button></div></div>
+        <input type="file" hidden id="file-photo" accept="image/jpeg,image/png,image/webp">
+        <label for="new-name">Nome de exibição</label><div class="field"><input id="new-name" autocomplete="nickname" maxlength="64" required></div>
+        <p id="picture-tip"></p>
+      </fieldset>
+      <fieldset id="password-fields">
+        <label for="current-password">Senha atual</label><div class="field"><input type="password" id="current-password" autocomplete="current-password" maxlength="128" required></div>
+        <label for="new-password">Nova senha</label><div class="field"><input type="password" id="new-password" autocomplete="new-password" minlength="10" maxlength="128" required></div>
+        <p>Use de 10 a 128 caracteres. As outras sessões serão encerradas.</p>
+      </fieldset>
+      <p role="status" id="settings-status"></p>
+      <button class="button violet" type="submit" id="save-settings">Salvar alterações</button>
+    </form>
+  </dialog>
+</body>
+</html>
