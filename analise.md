@@ -111,3 +111,17 @@ O executável corresponde a um aplicativo .NET de painel de diagnóstico e ajust
 A divulgação associa o produto a ganhos de FPS que os próprios sites classificam como simulação. As páginas vinculadas apresentam status contraditório quanto ao lançamento e à disponibilidade de preços. O binário não possui assinatura digital e usa identificadores divergentes entre o arquivo distribuído, os metadados Win32 e o módulo .NET.
 
 Não foram encontrados, no escopo analisado, indícios de keylogging, injeção de processos, persistência oculta ou exfiltração de dados. A execução em Wine não chegou às funções de otimização, portanto não permite concluir sobre o comportamento dessas funções em um Windows real.
+
+## O aplicativo em execução
+
+O executável foi aberto em uma VM Windows 10 isolada. A interface se apresenta como painel com pontuação de desempenho, perfil de pontuação e "ações rápidas" (liberar memória, limpeza, otimizar rede, diagnóstico do PC).
+
+![Dashboard do aplicativo capturado na VM isolada](assets/osuk-dashboard.png)
+
+Os menus do aplicativo agrupam ajustes que, na prática, alteram valores de registro e estados de serviços do Windows:
+
+- **Telemetria e privacidade:** limitar telemetria ao obrigatório, desativar DiagTrack, histórico de atividades, coleta de digitação e escrita, reconhecimento de voz online, busca web no Iniciar, localização, pedidos de feedback, bloqueio de WPBT e confirmação antes de enviar amostras ao Defender.
+- **Desempenho:** atraso de inicialização, atraso de menus, desativação de contadores de desempenho (marcada pelo próprio aplicativo como risco alto), menus clássicos sem transição, mover janelas pelo contorno e redução de transparência.
+- **Serviços:** SysMain (Superfetch), Registro Remoto, Windows Search e WAP Push Routing.
+
+Essas operações correspondem a funcionalidades nativas do Windows (Configurações, Gerenciador de Serviços, Editor do Registro). Alguns desligamentos podem piorar a experiência: sem o Windows Search a busca do Iniciar e do Explorer fica limitada, e desativar o SysMain em HD pode reduzir o ganho de carregamento de aplicativos.

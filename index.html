@@ -36,6 +36,9 @@
   th{color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
   ul{padding-left:22px}
   footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}
+  figure{margin:22px 0}
+  figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block}
+  figcaption{font-size:13px;color:var(--muted);margin-top:8px}
   @media(max-width:600px){.wrap{padding:28px 16px 60px}body{font-size:16px}}
 </style>
 </head>
@@ -62,6 +65,7 @@
   <a href="#runtime">Execução</a>
   <a href="#limites">Limites</a>
   <a href="#conclusao">Conclusão</a>
+  <a href="#app">Aplicativo</a>
 </nav>
 
 <h2 id="material">1. Material</h2>
@@ -143,6 +147,23 @@ cdn.cloudflare.steamstatic.com/steam/apps/</code></pre>
 <p>O executável corresponde a um aplicativo .NET de painel de diagnóstico e ajustes do Windows. Suas capacidades confirmadas incluem limpeza de arquivos, leitura de hardware, alteração de DNS, consulta de atualizações e modificação de configurações do sistema.</p>
 <p>A divulgação associa o produto a ganhos de FPS que os próprios sites classificam como simulação. As páginas vinculadas apresentam status contraditório quanto ao lançamento e à disponibilidade de preços. O binário não possui assinatura digital e usa identificadores divergentes entre o arquivo, os metadados Win32 e o módulo .NET.</p>
 <div class="callout"><p>Não foram encontrados, no escopo analisado, indícios de keylogging, injeção de processos, persistência oculta ou exfiltração de dados. A execução em Wine não chegou às funções de otimização, portanto não permite concluir sobre o comportamento dessas funções em um Windows real.</p></div>
+
+<h2 id="app">10. O aplicativo em execução</h2>
+<p>O executável foi aberto em uma VM Windows 10 isolada. A interface se apresenta como painel com pontuação de desempenho, perfil de pontuação e “ações rápidas” (liberar memória, limpeza, otimizar rede, diagnóstico do PC).</p>
+
+<figure>
+  <img src="assets/osuk-dashboard.png" alt="Dashboard do OsukTune capturado na VM isolada">
+  <figcaption>Dashboard do aplicativo capturado na VM isolada (Windows 10).</figcaption>
+</figure>
+
+<p>Os menus do aplicativo agrupam ajustes que, na prática, alteram valores de registro e estados de serviços do Windows:</p>
+<ul>
+  <li><strong>Telemetria e privacidade:</strong> limitar telemetria ao obrigatório, desativar DiagTrack, histórico de atividades, coleta de digitação e escrita, reconhecimento de voz online, busca web no Iniciar, localização, pedidos de feedback, bloqueio de WPBT e confirmação antes de enviar amostras ao Defender.</li>
+  <li><strong>Desempenho:</strong> atraso de inicialização, atraso de menus, desativação de contadores de desempenho (marcada pelo próprio aplicativo como risco alto), menus clássicos sem transição, mover janelas pelo contorno e redução de transparência.</li>
+  <li><strong>Serviços:</strong> SysMain (Superfetch), Registro Remoto, Windows Search e WAP Push Routing.</li>
+</ul>
+
+<p>Essas operações correspondem a funcionalidades nativas do Windows (Configurações, Gerenciador de Serviços, Editor do Registro). Alguns desligamentos podem piorar a experiência: sem o Windows Search a busca do Iniciar e do Explorer fica limitada, e desativar o SysMain em HD pode reduzir o ganho de carregamento de aplicativos.</p>
 
 <footer>
   <p>Texto integral também disponível em <a href="analise.md">analise.md</a>.</p>
